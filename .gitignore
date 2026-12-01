@@ -12,6 +12,5 @@ _staticfiles/
 
 # System Files
 .git/
-.vscode/
 .DS_Store
 Thumbs.db
