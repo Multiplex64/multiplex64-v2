@@ -1,8 +1,9 @@
 #!/bin/sh
 # Remove development-only files and directories
 
-# Remove Github folder
+# Remove development folders
 rm -rf .github/
+rm -rf .vscode/
 
 # Remove markdown files
 rm -f README.md
