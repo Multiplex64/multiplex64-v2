@@ -1,0 +1,49 @@
+# Auto-detect text files and normalize line endings to LF in the repo
+* text=auto
+
+# Python & Django source files (use Python-aware diff headers)
+*.py     text diff=python
+*.pyi    text diff=python
+*.html   text diff=html
+*.css    text diff=css
+*.scss   text diff=css
+*.js     text
+*.ts     text
+
+# Config, templates, and translations
+*.json   text
+*.yaml   text
+*.yml    text
+*.toml   text
+*.ini    text
+*.cfg    text
+*.po     text
+*.pot    text
+*.md     text diff=markdown
+*.rst    text
+
+# Force LF on shell scripts & Dockerfiles (prevents Windows CRLF execution errors)
+*.sh         text eol=lf
+Dockerfile*  text eol=lf
+manage.py    text eol=lf
+
+# Force CRLF on Windows batch scripts
+*.bat    text eol=crlf
+*.cmd    text eol=crlf
+
+# Binary files (prevent Git from corrupting or diffing them)
+*.sqlite3 binary
+*.db      binary
+*.mo      binary
+*.png     binary
+*.jpg     binary
+*.jpeg    binary
+*.gif     binary
+*.ico     binary
+*.webp    binary
+*.woff    binary
+*.woff2   binary
+*.ttf     binary
+*.eot     binary
+*.pdf     binary
+*.zip     binary
