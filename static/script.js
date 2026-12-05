@@ -1,9 +1,9 @@
 /* 
 Main script
-Runs in a function on full page load, 
+Runs in a limited scope on full page load, 
 to avoid polluting global namespace
 */
-document.addEventListener("DOMContentLoaded", function () {
+{
   // Stuff that runs when the document fully loads
   const leftbarToggle = document.querySelectorAll("._leftbar-toggle");
   for (var i = 0; i < leftbarToggle.length; i++) {
@@ -22,4 +22,4 @@ document.addEventListener("DOMContentLoaded", function () {
   window._goto = async function (loc, history = true) {};
   // Run load script on first page load
   load();
-});
+}
