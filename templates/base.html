@@ -36,24 +36,20 @@
 </head>
 
 <body>
-  <nav>
-    <div id="_topbar">
-      <a href="#_main" id="_skipcontent" class="_topbutton _topbutton-left _normal">Skip to Main Content</a>
-      <button id="_navbutton" class="_leftbar-toggle _topbutton _topbutton-left" aria-label="Toggle Navbar">
-        <b>&equiv;</b>
-      </button>
-      <a href="/" id="_homebutton" class="_topbutton _topbutton-left _logo" aria-label="Home">
-        Multiplex64
-      </a>
-      <input placeholder="Search..." id="_search" aria-label="Search" style="display:none;">
-    </div>
+  <nav id="_topbar">
+    <a href="#_main" id="_skipcontent" class="_topbutton _topbutton-left _normal">Skip to Main Content</a>
+    <button id="_navbutton" class="_leftbar-toggle _topbutton _topbutton-left" aria-label="Toggle Navbar">
+      <b>&equiv;</b>
+    </button>
+    <a href="/" id="_homebutton" class="_topbutton _topbutton-left _logo" aria-label="Home">
+      Multiplex64
+    </a>
+    <input placeholder="Search..." id="_search" aria-label="Search" style="display:none;">
   </nav>
-  <nav>
-    <div id="_leftbar">
-      <a href="/">Multiplex64 Home</a>
-      <br>
-      <a href="javascript:window.location.reload();">Reload Site</a>
-    </div>
+  <nav id="_leftbar">
+    <a href="/">Multiplex64 Home</a>
+    <br>
+    <a href="javascript:window.location.reload();">Reload Site</a>
   </nav>
   <main id="_main">
     {% block content %} {% endblock %}
