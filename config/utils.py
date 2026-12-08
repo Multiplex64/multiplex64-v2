@@ -14,6 +14,7 @@ class ISO8601Formatter(logging.Formatter):
         dt = datetime.fromtimestamp(record.created, tz=UTC)
         return dt.isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
+
 # Generate UUIDv7 for older Python versions
 def uuid7() -> uuid.UUID:
     # 1. Get current Unix timestamp in milliseconds (48 bits)

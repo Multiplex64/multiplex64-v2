@@ -128,7 +128,7 @@ class RequestLoggingMiddleware:
                 f"{request.path}?{safe_query}" if safe_query else request.path
             )
             plaintext_logger.info(
-                f"{(client_ip or "-").ljust(15)} "
+                f"{(client_ip or '-').ljust(15)} "
                 f"{status_code} "
                 f"{request.method.ljust(3)} "
                 f"{full_safe_path} - "
