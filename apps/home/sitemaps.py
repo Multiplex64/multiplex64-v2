@@ -19,7 +19,7 @@ class HomePagesSitemap(Sitemap):
     changefreq = "weekly"
 
     def items(self):
-        return ["home:about", "home:contact", "home:roadmap"]
+        return ["home:about", "home:contact", "home:roadmap", "home:changelog"]
 
     def location(self, item):
         # Resolve URL

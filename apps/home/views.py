@@ -15,3 +15,7 @@ def contact(request):
 
 def roadmap(request):
     return render(request, "home/roadmap.html")
+
+
+def changelog(request):
+    return render(request, "home/changelog.html")
