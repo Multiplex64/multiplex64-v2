@@ -7,8 +7,8 @@ from .models import Feedback
 class FeedbackForm(forms.ModelForm):
     class Meta:
         model = Feedback
-        fields = ["subject", "message"]
-        widgets = {
+        fields = ["subject", "message"]  # noqa: RUF012
+        widgets = {  # noqa: RUF012
             "subject": forms.TextInput(
                 attrs={"class": "form-control", "placeholder": "Subject"}
             ),

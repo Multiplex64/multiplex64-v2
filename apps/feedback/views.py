@@ -8,11 +8,12 @@ def feedback(request):
         form = FeedbackForm(request.POST)
         if form.is_valid():
             form.save()
-            messages.success(
-                request, "Thank you! Your feedback has been submitted successfully."
-            )
-            return redirect("feedback:index")
+            return redirect("feedback:success")
     else:
         form = FeedbackForm()
 
     return render(request, "feedback/feedback.html", {"form": form})
+
+
+def success(request):
+    return render(request, "feedback/success.html")
