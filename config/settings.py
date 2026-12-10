@@ -53,7 +53,7 @@ INSTALLED_APPS = [
     "apps.tools",
     "apps.services",
     "apps.feedback",
-    "apps.pricing",
+    # "apps.pricing",
     "apps.updater",
 ]
 

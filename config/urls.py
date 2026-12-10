@@ -26,7 +26,8 @@ from django.views.static import serve
 import config.settings
 from apps.feedback.sitemaps import FeedbackIndexSitemap
 from apps.home.sitemaps import HomeIndexSitemap, HomePagesSitemap
-from apps.pricing.sitemaps import PricingIndexSitemap
+
+# from apps.pricing.sitemaps import PricingIndexSitemap
 from apps.tools.sitemaps import ToolsIndexSitemap, ToolsPagesSitemap
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -48,7 +49,7 @@ sitemaps = {
     "home-pages": HomePagesSitemap,
     "tools-index": ToolsIndexSitemap,
     "tools-pages": ToolsPagesSitemap,
-    "pricing-index": PricingIndexSitemap,
+    # "pricing-index": PricingIndexSitemap,
     "feedback-index": FeedbackIndexSitemap,
 }
 
@@ -59,7 +60,7 @@ urlpatterns = [
     path("tools/", include("apps.tools.urls")),
     path("services/", include("apps.services.urls")),
     path("feedback/", include("apps.feedback.urls")),
-    path("pricing/", include("apps.pricing.urls")),
+    # path("pricing/", include("apps.pricing.urls")),
     # Sitemaps
     path(
         "sitemap.xml",
