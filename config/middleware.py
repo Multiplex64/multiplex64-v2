@@ -1,12 +1,10 @@
 import datetime
-import hashlib
-import hmac
 import json
 import logging
 import time
 import urllib.parse
 
-from django.conf import settings
+from django.utils.crypto import salted_hmac
 
 from .utils import uuid7
 
@@ -18,7 +16,15 @@ SENSITIVE_QUERY_PARAMS = {
 }
 
 
+def sanitize_path(value: str | None) -> str:
+    """Remove newlines to prevent errors in logs"""
+    if not value:
+        return ""
+    return value.replace("\r", "\\r").replace("\n", "\\n")
+
+
 def sanitize_query_string(query_dict) -> str:
+    """Remove sensitive info"""
     if not query_dict:
         return ""
     sanitized = {
@@ -104,11 +110,7 @@ class RequestLoggingMiddleware:
             session = getattr(request, "session", None)
             session_key = getattr(session, "session_key", None)
             hashed_session_id = (
-                hmac.new(
-                    settings.SECRET_KEY.encode(),
-                    session_key.encode(),
-                    hashlib.sha256,
-                ).hexdigest()
+                salted_hmac("request-log-session", session_key).hexdigest()
                 if session_key
                 else None
             )
@@ -124,9 +126,8 @@ class RequestLoggingMiddleware:
                 response_content_type = response.get("Content-Type")
 
             safe_query = sanitize_query_string(request.GET)
-            full_safe_path = (
-                f"{request.path}?{safe_query}" if safe_query else request.path
-            )
+            safe_path = sanitize_path(request.path)
+            full_safe_path = f"{safe_path}?{safe_query}" if safe_query else request.path
             plaintext_logger.info(
                 f"{(client_ip or '-').ljust(15)} "
                 f"{status_code} "
