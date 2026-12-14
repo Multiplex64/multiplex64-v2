@@ -36,7 +36,7 @@ class ServicesPagesSitemap(Sitemap):
                         view_name = f"services:{file.replace('.html', '')}"
                         try:
                             reverse(
-                                "servicess:service",
+                                "services:service",
                                 kwargs={"template_name": view_name.rpartition(":")[2]},
                             )
                             template_urls.append(view_name)
