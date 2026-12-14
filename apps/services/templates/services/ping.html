@@ -1,0 +1,50 @@
+{% extends base_template|default:"base.html" %}
+{% block title %}Server Ping - Multiplex64{% endblock %}
+{% block content %}
+<div class="_standard">
+  <a href="{% url 'services:index' %}">Services</a> / <h2 style="display: inline-block;">Server Ping</h2>
+  <br><br>
+  Pings our servers and measures latency.
+  <br><br>
+  <button id="button-action">Go!</button>
+  <br><br>
+  Output:
+  <br>
+  <div id="output"></div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+  (function () {
+    const buttonAction = document.getElementById('button-action')
+    const output = document.getElementById("output")
+    async function measureRTT(url) {
+      const pingUrl = `${url}${url.includes('?') ? '&' : '?'}t=${Date.now()}`;
+      const startTime = performance.now();
+
+      try {
+        await fetch(pingUrl, {
+          method: 'HEAD',
+          mode: 'no-cors',
+          cache: 'no-store'
+        });
+
+        const endTime = performance.now();
+        return Math.round(endTime - startTime);
+      } catch (error) {
+        console.error('Ping failed:', error);
+        return null;
+      }
+    }
+    async function pingServer() {
+      output.innerText = "Fetching..."
+      const time = await measureRTT("/api/ping/");
+      output.innerText = `Total round-trip ping time: ${time}ms`;
+    }
+
+    pingServer(true);
+    buttonAction.addEventListener("click", () => pingServer())
+  })();
+</script>
+{% endblock %}
