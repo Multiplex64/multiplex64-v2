@@ -26,9 +26,10 @@ from django.views.static import serve
 import config.settings
 from apps.feedback.sitemaps import FeedbackIndexSitemap
 from apps.home.sitemaps import HomeIndexSitemap, HomePagesSitemap
+from apps.services.sitemaps import ServicesIndexSitemap, ServicesPagesSitemap
+from apps.tools.sitemaps import ToolsIndexSitemap, ToolsPagesSitemap
 
 # from apps.pricing.sitemaps import PricingIndexSitemap
-from apps.tools.sitemaps import ToolsIndexSitemap, ToolsPagesSitemap
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -49,6 +50,8 @@ sitemaps = {
     "home-pages": HomePagesSitemap,
     "tools-index": ToolsIndexSitemap,
     "tools-pages": ToolsPagesSitemap,
+    "services-index": ServicesIndexSitemap,
+    "services-pages": ServicesPagesSitemap,
     # "pricing-index": PricingIndexSitemap,
     "feedback-index": FeedbackIndexSitemap,
 }
