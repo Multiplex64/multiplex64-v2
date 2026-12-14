@@ -52,6 +52,23 @@ class RequestUUIDMiddleware:
         return response
 
 
+class IpAddressMiddleware:
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        # Extract client IP (handles reverse proxies like Nginx)
+        x_forwarded_for = request.META.get("HTTP_X_FORWARDED_FOR")
+        if x_forwarded_for:
+            client_ip = x_forwarded_for.split(",")[-1].strip()
+        else:
+            client_ip = request.META.get("REMOTE_ADDR")
+        request.ip = client_ip
+
+        response = self.get_response(request)
+        return response
+
+
 class RequestLoggingMiddleware:
     """Log all HTTP requests to both human readable .log file and machine readable .jsonl file"""
 
@@ -67,13 +84,6 @@ class RequestLoggingMiddleware:
             .isoformat()
             .replace("+00:00", "Z")
         )
-
-        # Extract client IP (handles reverse proxies like Nginx)
-        x_forwarded_for = request.META.get("HTTP_X_FORWARDED_FOR")
-        if x_forwarded_for:
-            client_ip = x_forwarded_for.split(",")[-1].strip()
-        else:
-            client_ip = request.META.get("REMOTE_ADDR")
 
         # Get request size
         raw_content_length = request.META.get("CONTENT_LENGTH")
@@ -129,7 +139,7 @@ class RequestLoggingMiddleware:
             safe_path = sanitize_path(request.path)
             full_safe_path = f"{safe_path}?{safe_query}" if safe_query else request.path
             plaintext_logger.info(
-                f"{(client_ip or '-').ljust(15)} "
+                f"{(request.ip or '-').ljust(15)} "
                 f"{status_code} "
                 f"{request.method.ljust(3)} "
                 f"{full_safe_path} - "
@@ -147,7 +157,7 @@ class RequestLoggingMiddleware:
                     "method": request.method,
                     "path": request.path,
                     "query": safe_query or None,
-                    "ip": client_ip,
+                    "ip": request.ip,
                     "size": request_size,
                     "content_type": request.content_type or None,
                     "user_id": user_id,
