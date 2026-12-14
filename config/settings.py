@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     "django.contrib.sites",
     "django.contrib.sitemaps",
     "apps.home",
+    "apps.api",
     "apps.tools",
     "apps.services",
     "apps.feedback",
