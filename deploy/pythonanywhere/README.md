@@ -18,7 +18,7 @@ Working Directory:
 
 Virtualenv (Doesn't need to exist yet):
 
-`.venv` (Should expand to `/home/<user>/-virtualenvs/.venv`)
+`.venv` (Should expand to `/home/<user>/.virtualenvs/.venv`)
 
 Static files:
 
@@ -43,21 +43,29 @@ rm -rf ~/.*
 rm -rf /tmp/*
 ```
 
-Open new console to regenerate files
+## Set WSGI
+
+Go to PythonAnywhere app page and set:
+
+WSGI configuration file:
+
+`~/Multiplex64/config/wsgi.py` (Should expand to `/home/<user>/Multiplex64/config/wsgi.py`)
 
 ## Deploy
+
+Open new console to regenerate files
 
 Copy contents of [install.sh](install.sh) to `~/install.sh`
 
 Bash Terminal
 
 ```
-./install.sh
+bash ~/install.sh
 ```
 
-When prompted:
+This script will automatically install and initialize the server.
 
-Set variables in `.env`
+When terminal indicates it is safe, Set variables in `.env`
 
 Finish install.sh task to complete. The site should be running.
 
