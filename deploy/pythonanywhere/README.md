@@ -10,19 +10,25 @@ Go to PythonAnywhere app page and set:
 
 Source Code (Optional):
 
-`~/Multiplex64` (Should expland to `/home/<user>/Multiplex64`)
+`~/Multiplex64` (Should expand to `/home/<user>/Multiplex64`)
 
 Working Directory:
 
-`~/Multiplex64` (Should expland to `/home/<user>/Multiplex64`)
+`~/Multiplex64` (Should expand to `/home/<user>/Multiplex64`)
 
 Virtualenv (Doesn't need to exist yet):
 
-`.venv` (Should expland to `/home/<user>/-virtualenvs/.venv`)
+`.venv` (Should expand to `/home/<user>/-virtualenvs/.venv`)
 
 Static files:
 
 `/static/` ===== `/users/<username>/Multiplex64/_staticfiles/`
+
+## Reccomended Practices Before Taking Down Site
+
+Create contents of .env file in advance, to copy and paste later
+
+Have install.sh ready to be inserted into files
 
 ### Next Parts Break Existing Site!
 
