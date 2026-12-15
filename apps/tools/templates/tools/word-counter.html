@@ -1,0 +1,58 @@
+{% extends base_template|default:"base.html" %}
+{% block title %}Word Counter - Multiplex64{% endblock %}
+{% block description %}
+Measure the number of words and characters in text. Paste a string to detect word count.
+{% endblock %}
+{% block content %}
+<div class="_standard">
+  <a href="{% url 'tools:index' %}">Tools</a> / <h2 style="display: inline-block;">Word Counter</h2>
+  <br><br>
+  Input
+  <br>
+  <textarea id="input-main" rows="10">
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+Nam vel dictum nunc. In ipsum metus, rutrum et orci maximus, dignissim posuere elit. 
+Aenean nec consequat tortor, non condimentum nibh. 
+Curabitur tempor semper lorem, a posuere nisi auctor vel. 
+Maecenas enim velit, mattis nec maximus sit amet, aliquam sed arcu. 
+Phasellus placerat rhoncus accumsan. 
+Proin mauris ex, tristique sed nisi id, vulputate pellentesque arcu. Cras laoreet nunc sed pharetra feugiat. 
+Etiam non velit sed sapien vulputate bibendum.</textarea>
+  <br><br>
+  <button id="button-action">Go!</button>
+  <label><input type="checkbox" id="check-auto" checked>Auto</label>
+  <br><br>
+  Output
+  <hr>
+  <div id="output"></div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+  (function () {
+    const inputMain = document.getElementById("input-main")
+    const checkAuto = document.getElementById('check-auto')
+    const buttonAction = document.getElementById('button-action')
+    const output = document.getElementById("output")
+    function countWords(str) {
+      const trimmed = str.trim();
+      return trimmed ? trimmed.split(/\s+/).length : 0;
+    }
+    function countText(manual) {
+      if (manual || checkAuto.checked) {
+        const inputVal = inputMain.value
+        output.innerHTML = (
+          "Total Characters: " + inputVal.length
+          + "<br>Total Words: " + countWords(inputVal)
+
+        )
+      }
+    }
+    countText()
+    countText(true);
+    inputMain.addEventListener("input", () => countText())
+    buttonAction.addEventListener("click", () => countText(true))
+  })();
+</script>
+{% endblock %}
