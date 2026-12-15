@@ -25,4 +25,4 @@ Set sitemap URLs through administration!
 When changing hostnames, find and replace it in all files as it is distributed in many locations.
 
 ## Platform Specific
-[PythonAnywhere](deploy/pythonanywhere/DEPLOY.md)
+[PythonAnywhere](pythonanywhere/)
