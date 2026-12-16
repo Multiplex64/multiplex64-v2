@@ -67,6 +67,31 @@ Test Python code with this Python playground. Uses a Pyodide interpreter to run 
     }
 
     buttonAction.addEventListener("click", () => runPythonCode());
+
+    const bar = document.getElementById("center");
+    const left = document.getElementById("left");
+    bar.dataset.mousedown = false;
+
+    bar.addEventListener('mousedown', (e) => {
+      bar.dataset.mousedown = true;
+    })
+
+    document.addEventListener('mousemove', (e) => {
+      if (bar.dataset.mousedown == 'false') return;
+      document.getElementById('_main').style.userSelect = 'none';
+      document.getElementById('_main').style.webkitUserSelect = 'none';
+      document.getElementById("output-pre").style.pointerEvents = "none";
+      left.style.width = Math.max((e.clientX - left.getBoundingClientRect().left), 64) + "px";
+    })
+
+    document.addEventListener('mouseup', () => {
+      if (bar.dataset.mousedown == 'true') {
+        document.getElementById('_main').style.userSelect = 'auto';
+        document.getElementById('_main').style.webkitUserSelect = 'auto';
+        bar.dataset.mousedown = false;
+        document.getElementById("output-pre").style.pointerEvents = "auto";
+      }
+    })
   })();
 </script>
 {% endblock %}
