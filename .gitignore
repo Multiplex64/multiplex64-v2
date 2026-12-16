@@ -12,6 +12,5 @@ _staticfiles/
 .venv
 
 # System Files
-.git/
 .DS_Store
 Thumbs.db
