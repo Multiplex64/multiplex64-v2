@@ -26,7 +26,7 @@ HTTP Header Reader. Displays your client's HTTP headers as seen by our server.
   (function () {
     const buttonAction = document.getElementById('button-action')
     const output = document.getElementById("output")
-    async function getIP() {
+    async function getHeaders() {
       output.innerText = "Fetching..."
       try {
         const response = await fetch('/api/headers/', {
@@ -47,8 +47,15 @@ HTTP Header Reader. Displays your client's HTTP headers as seen by our server.
       }
     }
 
-    getIP(true);
-    buttonAction.addEventListener("click", () => getIP())
+    getHeaders();
+
+    buttonAction.addEventListener("click", () => {
+      buttonAction.disabled = true;
+      getHeaders();
+      setTimeout(() => {
+        buttonAction.disabled = false;
+      }, 3000);
+    })
   })();
 </script>
 {% endblock %}

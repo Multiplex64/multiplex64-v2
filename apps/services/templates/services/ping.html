@@ -46,8 +46,15 @@ Ping our server and check for latency and connection stability.
       output.innerText = `Total round-trip ping time: ${time}ms`;
     }
 
-    pingServer(true);
-    buttonAction.addEventListener("click", () => pingServer())
+    pingServer();
+    
+    buttonAction.addEventListener("click", () => {
+      buttonAction.disabled = true;
+      pingServer();
+      setTimeout(() => {
+        buttonAction.disabled = false;
+      }, 3000);
+    })
   })();
 </script>
 {% endblock %}

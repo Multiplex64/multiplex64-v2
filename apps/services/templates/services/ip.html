@@ -46,8 +46,15 @@ Find you IP address as seen by our servers. Verify if your proxy or VPN is worki
       }
     }
 
-    getIP(true);
-    buttonAction.addEventListener("click", () => getIP())
+    getIP();
+    
+    buttonAction.addEventListener("click", () => {
+      buttonAction.disabled = true;
+      getIP();
+      setTimeout(() => {
+        buttonAction.disabled = false;
+      }, 3000);
+    })
   })();
 </script>
 {% endblock %}
