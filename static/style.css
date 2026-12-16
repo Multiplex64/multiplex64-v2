@@ -135,6 +135,12 @@ iframe {
   box-sizing: border-box;
 }
 
+textarea {
+  field-sizing: content;
+  min-height: calc(2lh + 6px);
+  padding: 2px;
+}
+
 input[type="checkbox"] {
   accent-color: #28e;
   width: 1rem;
@@ -146,6 +152,7 @@ input[type="checkbox"] {
 
 button {
   background-color: #eee;
+  height: 1.5rem;
 
   &:hover {
     cursor: pointer;

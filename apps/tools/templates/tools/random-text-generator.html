@@ -18,7 +18,7 @@ Generate random text using any characters and any length. Create randomized code
   <br><br>
   Output
   <br>
-  <pre id="output"></pre>
+  <textarea id="output" readonly></textarea>
   <br><br>
   <p>
     This generator is nearly cryptographic, meaning it can be used for secure generation of passcodes for most
@@ -40,11 +40,11 @@ Generate random text using any characters and any length. Create randomized code
         const digits = Array.from(inputChars.value);
         const length = Number(inputLength.value);
         if (digits.length === 0) {
-          output.textContent = "Error: Character set cannot be empty";
+          output.value = "Error: Character set cannot be empty";
           return;
         }
         if (!Number.isInteger(length) || length < 1 || length > 1024) {
-          output.textContent = "Error: Length must be between 1 and 1024";
+          output.value = "Error: Length must be between 1 and 1024";
           return;
         }
 
@@ -61,7 +61,7 @@ Generate random text using any characters and any length. Create randomized code
             }
           }
         }
-        output.textContent = result;
+        output.value = result;
       }
     }
     generateText(true);

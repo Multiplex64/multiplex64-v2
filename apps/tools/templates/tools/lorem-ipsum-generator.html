@@ -21,7 +21,7 @@ Lorem Ipsum Generator - generate a selectable amount of placeholder text.
   <br><br>
   Output
   <br>
-  <pre id="output"></pre>
+  <textarea id="output" readonly></textarea>
   <br>
   <button id="button-copy">Copy</button>
   <br><br>
@@ -45,28 +45,28 @@ Lorem Ipsum Generator - generate a selectable amount of placeholder text.
     });
     function generateText(manual_action) {
       if (manual_action || checkAuto.checked) {
-        output.textContent = "Loading...";
+        output.value = "Loading...";
         const num = Number(inputMain.value)
         const option = selectMain.value
         switch (option) {
           case "Words":
-            output.textContent = lorem.generateWords(num);
+            output.value = lorem.generateWords(num);
             break;
           case "Sentences":
-            output.textContent = lorem.generateSentences(num);
+            output.value = lorem.generateSentences(num);
             break;
           case "Paragraphs":
-            output.textContent = lorem.generateParagraphs(num);
+            output.value = lorem.generateParagraphs(num);
             break;
           default:
-            output.textContent = "An error occured.";
+            output.value = "An error occured.";
             break;
         }
       }
     }
     buttonCopy.addEventListener("click", async (event) => {
       try {
-        await navigator.clipboard.writeText(output.textContent);
+        await navigator.clipboard.writeText(output.value);
         buttonCopy.innerHTML = "Copied!"
       } catch (err) {
         buttonCopy.innerHTML = "Error: Failed to Copy to Clipboard"
