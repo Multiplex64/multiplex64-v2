@@ -180,10 +180,11 @@ LOGGING = {
     "handlers": {
         "error_file": {
             "level": "ERROR",
-            "class": "logging.handlers.RotatingFileHandler",
+            "class": "logging.handlers.TimedRotatingFileHandler",
             "filename": BASE_DIR / "_data" / "logs" / "errors.log",
-            "maxBytes": 1024 * 768,
-            "backupCount": 10, 
+            "when": "midnight",
+            "interval": 1,
+            "backupCount": 16, 
             "formatter": "verbose",
         },
         "plaintext_requests_file": {
@@ -191,7 +192,7 @@ LOGGING = {
             "class": "logging.handlers.RotatingFileHandler",
             "filename": BASE_DIR / "_data" / "logs" / "requests.log",
             "maxBytes": 1024 * 768,
-            "backupCount": 10, 
+            "backupCount": 16, 
             "formatter": "timestamp",
         },
         "json_requests_file": {
@@ -199,7 +200,7 @@ LOGGING = {
             "class": "logging.handlers.RotatingFileHandler",
             "filename": BASE_DIR / "_data" / "logs" / "requests.jsonl",
             "maxBytes": 1024 * 768,
-            "backupCount": 10, 
+            "backupCount": 16, 
             "formatter": "plain",
         },
     },
