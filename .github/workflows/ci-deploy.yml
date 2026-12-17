@@ -1,4 +1,4 @@
-name: Deploy to prod Branch
+name: Deploy to Prod Branch
 
 on:
   workflow_dispatch:
