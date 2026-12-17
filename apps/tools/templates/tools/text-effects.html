@@ -63,25 +63,25 @@ Apply effects to text. Apply copy-pastable effects to text, such as applying sma
         const swapCase = str => str.split('').map(c => c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase()).join('');
         const inputVal = inputMain.value
         output.innerHTML = (
-          "ALL CAPS <br><pre class='te'>" + escapeHTML(inputVal.toUpperCase())
-          + "</pre><hr> lowercase <br><pre class='te'>" + escapeHTML(inputVal.toLowerCase())
-          + "</pre><hr> rEVERSED cAPS <br><pre class='te'>" + escapeHTML(swapCase(inputVal))
-          + "</pre><hr> ranDom CApS <br><pre class='te'>" + escapeHTML(randomCaps(inputVal))
-          + "</pre><hr> AlTeRnAtInG CaPs <br><pre class='te'>" + escapeHTML(alternatingCaps(inputVal))
-          + "</pre><hr> Sᴍᴀʟʟ Cᴀᴘs <br><pre class='te'>" + escapeHTML(smallCaps(inputVal))
-          + "</pre><hr> S p a c e d &nbsp; O u t <br><pre class='te'>" + escapeHTML(inputVal.split('').join(' '))
-          + "</pre>"
+          "ALL CAPS <textarea class='te' readonly>" + escapeHTML(inputVal.toUpperCase())
+          + "</textarea><br><br> lowercase <textarea class='te' readonly>" + escapeHTML(inputVal.toLowerCase())
+          + "</textarea><br><br> rEVERSED cAPS <textarea class='te' readonly>" + escapeHTML(swapCase(inputVal))
+          + "</textarea><br><br> ranDom CApS <textarea class='te' readonly>" + escapeHTML(randomCaps(inputVal))
+          + "</textarea><br><br> AlTeRnAtInG CaPs <textarea class='te' readonly>" + escapeHTML(alternatingCaps(inputVal))
+          + "</textarea><br><br> Sᴍᴀʟʟ Cᴀᴘs <textarea class='te' readonly>" + escapeHTML(smallCaps(inputVal))
+          + "</textarea><br><br> S p a c e d &nbsp; O u t <textarea class='te' readonly>" + escapeHTML(inputVal.split('').join(' '))
+          + "</textarea>"
         )
         const teElements = document.getElementsByClassName("te")
         for (let i = 0; i < teElements.length; i++) {
-          teElements[i].insertAdjacentHTML("afterend", "<button class='te-btn'>Copy</button>")
+          teElements[i].insertAdjacentHTML("beforebegin", "<button class='te-btn'>Copy</button>")
         }
         const teButtons = document.querySelectorAll('.te-btn')
         for (var i = 0; i < teButtons.length; i++) {
           const teBtn = teButtons[i]
           teBtn.addEventListener("click", async (event) => {
             try {
-              await navigator.clipboard.writeText(teBtn.previousElementSibling.innerText);
+              await navigator.clipboard.writeText(teBtn.nextElementSibling.value);
               teBtn.innerHTML = "Copied!"
             } catch (err) {
               teBtn.innerHTML = "Error: Failed to Copy to Clipboard"
