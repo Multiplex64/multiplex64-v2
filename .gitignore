@@ -1,16 +1,15 @@
+# System Files
+.DS_Store
+Thumbs.db
+
 # Python
 __pycache__/
 typings/
 
-# Django stuff:
-*.log
-_data/
-_staticfiles/
-
 # Environments
 .env
-.venv
+.venv/
 
-# System Files
-.DS_Store
-Thumbs.db
+# Data Folders:
+_data/
+_staticfiles/
