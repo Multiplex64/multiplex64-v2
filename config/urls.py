@@ -23,6 +23,7 @@ from django.urls import include, path, re_path
 from django.views.generic.base import RedirectView
 from django.views.static import serve
 
+import apps.localhost.views
 import config.settings
 from apps.feedback.sitemaps import FeedbackIndexSitemap
 from apps.home.sitemaps import HomeIndexSitemap, HomePagesSitemap
@@ -63,6 +64,12 @@ urlpatterns = [
     path("api/", include("apps.api.urls")),
     path("tools/", include("apps.tools.urls")),
     path("services/", include("apps.services.urls")),
+    path("localhost/", include("apps.localhost.urls")),
+    re_path(
+        r"^localhost:(?P<category>[^/]+)/?$",
+        apps.localhost.views.category,
+        name="localhost",
+    ),
     path("feedback/", include("apps.feedback.urls")),
     # path("pricing/", include("apps.pricing.urls")),
     # Sitemaps
