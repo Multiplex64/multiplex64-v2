@@ -141,7 +141,7 @@ class RequestLoggingMiddleware:
             plaintext_logger.info(
                 f"{(request.ip or '-').ljust(15)} "
                 f"{status_code} "
-                f"{request.method.ljust(3)} "
+                f"{request.method[:3]} "
                 f"{full_safe_path} - "
                 f"{user_name} "
                 f"{duration_us}us"
