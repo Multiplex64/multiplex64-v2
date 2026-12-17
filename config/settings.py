@@ -14,7 +14,8 @@ if ENVIRONMENT == "dev":
     SECURE_SSL_REDIRECT = env.bool("SECURE_SSL_REDIRECT", default=False)
     WHITENOISE_DISABLE = DEBUG and env.bool("WHITENOISE_DISABLE", default=True)
     ALLOWED_HOSTS = env.list(
-        "ALLOWED_HOSTS", default=[".localhost", "127.0.0.1", "[::1]"]  # type: ignore[arg-type]
+        "ALLOWED_HOSTS",
+        default=[".localhost", "127.0.0.1", "[::1]"],  # type: ignore[arg-type]
     )
     SECRET_KEY = env.str(
         "SECRET_KEY", default="insecure-dev-key-never-use-in-prod-0123456789ABCDEF"
@@ -85,7 +86,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
-                'config.context_processors.canonical_url',
+                "config.context_processors.canonical_url",
             ],
         },
     },
@@ -184,7 +185,7 @@ LOGGING = {
             "filename": BASE_DIR / "_data" / "logs" / "errors.log",
             "when": "midnight",
             "interval": 1,
-            "backupCount": 16, 
+            "backupCount": 16,
             "formatter": "verbose",
         },
         "plaintext_requests_file": {
@@ -192,7 +193,7 @@ LOGGING = {
             "class": "logging.handlers.RotatingFileHandler",
             "filename": BASE_DIR / "_data" / "logs" / "requests.log",
             "maxBytes": 1024 * 768,
-            "backupCount": 16, 
+            "backupCount": 16,
             "formatter": "timestamp",
         },
         "json_requests_file": {
@@ -200,7 +201,7 @@ LOGGING = {
             "class": "logging.handlers.RotatingFileHandler",
             "filename": BASE_DIR / "_data" / "logs" / "requests.jsonl",
             "maxBytes": 1024 * 768,
-            "backupCount": 16, 
+            "backupCount": 16,
             "formatter": "plain",
         },
     },
