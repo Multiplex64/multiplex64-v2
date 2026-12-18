@@ -13,7 +13,6 @@ def category(request, category:int):
     try:
         Category(category)
     except ValueError:
-        print()
         raise Http404("Category does not exist")
     posts = Post.objects.filter(category=category)
     return render(request, "localhost/index.html", {"posts": posts, "category": category})
