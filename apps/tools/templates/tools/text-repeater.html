@@ -35,7 +35,11 @@ Text repeater tool. Repeat a string multiple times.
     const output = document.getElementById("output")
     function repeat(manual_action) {
       if (manual_action || checkAuto.checked) {
-        output.value = inputMain.value.repeat(repetitions.value)
+        if (repetitions.value < 1000000) {
+          output.value = inputMain.value.repeat(repetitions.value)
+        } else {
+          output.value = "Repetitions too large."
+        }
       }
     }
     repeat(true);

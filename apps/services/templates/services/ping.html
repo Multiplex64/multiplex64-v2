@@ -44,11 +44,15 @@ Ping our server and check for latency and connection stability.
     async function pingServer() {
       output.innerText = "Fetching..."
       const time = await measureRTT("/api/ping/");
-      output.innerText = `Total round-trip ping time: ${time}ms`;
+      if (output.innerText == null) {
+        output.innerText = `Ping failed, couldn't connect to the server.`
+      } else {
+        output.innerText = `Total round-trip ping time: ${time}ms`;
+      }
     }
 
     pingServer();
-    
+
     buttonAction.addEventListener("click", () => {
       buttonAction.disabled = true;
       pingServer();

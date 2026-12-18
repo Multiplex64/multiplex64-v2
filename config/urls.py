@@ -65,11 +65,7 @@ urlpatterns = [
     path("tools/", include("apps.tools.urls")),
     path("services/", include("apps.services.urls")),
     path("localhost/", include("apps.localhost.urls")),
-    re_path(
-        r"^localhost:(?P<category>[^/]+)/?$",
-        apps.localhost.views.category,
-        name="localhost",
-    ),
+    path('localhost:<int:category>/', apps.localhost.views.category, name='localhost'),
     path("feedback/", include("apps.feedback.urls")),
     # path("pricing/", include("apps.pricing.urls")),
     # Sitemaps

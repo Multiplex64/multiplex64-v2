@@ -1,6 +1,7 @@
+from django.http import Http404
 from django.shortcuts import get_object_or_404, render
 
-from .models import Post
+from .models import Category, Post
 
 
 def index(request):
@@ -8,7 +9,12 @@ def index(request):
     return render(request, "localhost/index.html", {"posts": posts})
 
 
-def category(request, category):
+def category(request, category:int):
+    try:
+        Category(category)
+    except ValueError:
+        print()
+        raise Http404("Category does not exist")
     posts = Post.objects.filter(category=category)
     return render(request, "localhost/index.html", {"posts": posts})
 

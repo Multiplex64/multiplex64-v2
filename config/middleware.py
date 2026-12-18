@@ -131,9 +131,13 @@ class IpAddressMiddleware:
         self.get_response = get_response
 
     def __call__(self, request):
-        # Extract client IP (handles reverse proxies like Nginx)
+        # Extract client IP
+        # Runs using PythonAnywhere load balancers
+        x_real_ip = request.META.get('HTTP_X_REAL_IP')
         x_forwarded_for = request.META.get("HTTP_X_FORWARDED_FOR")
-        if x_forwarded_for:
+        if x_real_ip:
+            client_ip = x_real_ip
+        elif x_forwarded_for:
             client_ip = x_forwarded_for.split(",")[-1].strip()
         else:
             client_ip = request.META.get("REMOTE_ADDR")

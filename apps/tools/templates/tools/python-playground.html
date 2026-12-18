@@ -33,26 +33,37 @@ Test Python code with this Python playground. Uses a Pyodide interpreter to run 
 <script src="https://cdn.jsdelivr.net/pyodide/v314.0.7/full/pyodide.js"></script>
 <script>
   (function () {
-    const buttonAction = document.getElementById('button-action')
-    const inputMain = document.getElementById('html-input')
-    const output = document.getElementById("output-pre")
+    const buttonAction = document.getElementById('button-action');
+    const inputMain = document.getElementById('html-input');
+    const output = document.getElementById("output-pre");
 
-    let pyodideReadyPromise;
+    let pyodideReadyPromise = null;
+    let runQueue = Promise.resolve();
 
-    async function loadPyodideEnvironment() {
-      output.textContent = "Loading Python Interpreter (Pyodide)...";
-      let pyodide = await loadPyodide();
-      output.textContent = "Ready! Press [Go!] to run your script.";
-      return pyodide;
+    function loadPyodideEnvironment() {
+      if (!pyodideReadyPromise) {
+        pyodideReadyPromise = (async () => {
+          output.textContent = "Loading Python Interpreter (Pyodide)...";
+          try {
+            const pyodide = await loadPyodide();
+            output.textContent = "Ready! Press [Go!] to run your script.";
+            return pyodide;
+          } catch (err) {
+            pyodideReadyPromise = null; // allow retry on next click
+            output.textContent = "Failed to load Pyodide: " + err;
+            throw err;
+          }
+        })();
+      }
+      return pyodideReadyPromise;
     }
 
-    pyodideReadyPromise = loadPyodideEnvironment();
+    pyodideReadyPromise = loadPyodideEnvironment().catch(() => null);
 
-    async function runPythonCode() {
-      let pyodide = await pyodideReadyPromise;
-      let code = inputMain.value;
+    async function executeCode() {
+      const pyodide = await loadPyodideEnvironment();
+      const code = inputMain.value;
 
-      // Redirect Python stdout to capture print() statements
       pyodide.setStdout({
         batched: (msg) => {
           output.textContent += msg + "\n";
@@ -67,15 +78,27 @@ Test Python code with this Python playground. Uses a Pyodide interpreter to run 
       }
     }
 
+    function runPythonCode() {
+      buttonAction.disabled = true;
+      runQueue = runQueue
+        .catch(() => {}) // keep queue alive even if a previous run threw
+        .then(() => executeCode())
+        .catch(() => {}) // prevent unhandled rejection if Pyodide failed to load
+        .finally(() => {
+          buttonAction.disabled = false;
+        });
+      return runQueue;
+    }
+
     buttonAction.addEventListener("click", () => runPythonCode());
 
     const bar = document.getElementById("center");
     const left = document.getElementById("left");
     bar.dataset.mousedown = false;
 
-    bar.addEventListener('mousedown', (e) => {
+    bar.addEventListener('mousedown', () => {
       bar.dataset.mousedown = true;
-    })
+    });
 
     document.addEventListener('mousemove', (e) => {
       if (bar.dataset.mousedown == 'false') return;
@@ -83,7 +106,7 @@ Test Python code with this Python playground. Uses a Pyodide interpreter to run 
       document.getElementById('_main').style.webkitUserSelect = 'none';
       document.getElementById("output-pre").style.pointerEvents = "none";
       left.style.width = Math.max((e.clientX - left.getBoundingClientRect().left), 64) + "px";
-    })
+    });
 
     document.addEventListener('mouseup', () => {
       if (bar.dataset.mousedown == 'true') {
@@ -92,7 +115,7 @@ Test Python code with this Python playground. Uses a Pyodide interpreter to run 
         bar.dataset.mousedown = false;
         document.getElementById("output-pre").style.pointerEvents = "auto";
       }
-    })
+    });
   })();
 </script>
 {% endblock %}

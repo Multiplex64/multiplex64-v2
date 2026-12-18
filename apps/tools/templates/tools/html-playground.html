@@ -79,6 +79,7 @@ Test HTML code snippets with this HTML playground. Uses and iframe-based system 
 
       // Open the blob URL in a new tab
       window.open(blobUrl, '_blank');
+      URL.revokeObjectURL(blobUrl);
     })
 
     insertHTML(true);

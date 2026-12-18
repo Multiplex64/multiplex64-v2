@@ -1,7 +1,7 @@
 from django.db import models
 
 
-class CategoryChoices(models.IntegerChoices):
+class Category(models.IntegerChoices):
     NONE = 0, "None"
     CALIFORNIA = 31, "California"
     MUX64 = 64, "Multiplex64"
@@ -16,8 +16,8 @@ class CategoryChoices(models.IntegerChoices):
 class Post(models.Model):
     title = models.CharField(max_length=100)
     category = models.IntegerField(
-        choices=CategoryChoices.choices,
-        default=CategoryChoices.NONE,
+        choices=Category.choices,
+        default=Category.NONE,
     )
     description = models.CharField(max_length=100)
     content = models.TextField()
