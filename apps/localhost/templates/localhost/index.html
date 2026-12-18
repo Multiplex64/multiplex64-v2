@@ -12,6 +12,11 @@ Localhost - Multiplex64 community blog.
       localhost</span>{% if category is not None %}:<span class="_logo_localhost"
       href="/localhost:{{category}}/">{{category}}</span>{% endif %}
   </h1>
+  <p>
+    <span class="_logo_localhost">localhost</span> is a sort of blog for the community around Multiplex64. 
+    <br>
+    Development news, school stuff, and more will be put on here.
+  </p>
   {% for post in posts %}
   <div>
     <h2><a href="{% url 'localhost:post' post.pk %}">{{ post.title }}</a></h2>
