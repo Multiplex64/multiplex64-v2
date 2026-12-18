@@ -1,0 +1,44 @@
+{% extends base_template|default:"base.html" %}
+{% load static %}
+{% block title %}Feedback - Multiplex64{% endblock %}
+{% block description %}
+Your feedback to Multiplex64 matters. Submit bug reports, addition suggestions, or anything else here.
+{% endblock %}
+{% block content %}
+<div class="_standard">
+  <h1>Feedback</h1>
+  <p>
+    We value your feedback towards this website. Use this form to submit bug reports, suggest additions, or anything
+    else.
+  </p>
+  <form method="POST">
+    {% csrf_token %}
+
+    <!-- Renders form layout safely using native layout blocks -->
+    {{ form.as_div }}
+
+    <button type="submit" class="btn btn-primary w-100 mt-3">Submit Feedback</button>
+  </form>
+  <p>
+  <h3>Feedback Recommendations</h3>
+  </p>
+  <p>
+    Bug Reports: Please outline the exact steps to reproduce the bug (if possible) and be descriptive so we can work on
+    fixing it.
+  </p>
+  <p>
+    Feature Requests: Give a summary of an idea you have for Multiplex64, and be as descriptive as possible. If it's
+    doable, it will probably be added.
+  </p>
+  <p>
+    In General, feedback doesn't need to be perfect, even a few words is better than none. :)
+  </p>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+
+
+</script>
+{% endblock %}

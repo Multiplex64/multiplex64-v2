@@ -1,0 +1,61 @@
+{% extends base_template|default:"base.html" %}
+{% load static %}
+{% block title %}IP Address Detector - Multiplex64{% endblock %}
+{% block description %}
+Find you IP address as seen by our servers. Verify if your proxy or VPN is working.
+{% endblock %}
+{% block content %}
+<div class="_standard">
+  <a href="{% url 'services:index' %}">Services</a> / <h2 style="display: inline-block;">IP Address Detector</h2>
+  <br><br>
+  Displays your IP address as seen by our servers.
+  <br><br>
+  <button id="button-action">Go!</button>
+  <br><br>
+  Your IP:
+  <br>
+  <pre id="output"></pre>
+  <br><br>
+  This IP Address points to where your device is on the internet. VPNs or similar masking technologies will hide this
+  from websites. Otherwise, any website you visit can see and track your IP.
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+  (function () {
+    const buttonAction = document.getElementById('button-action')
+    const output = document.getElementById("output")
+    async function getIP() {
+      output.innerText = "Fetching..."
+      try {
+        const response = await fetch('/api/ip/', {
+          signal: AbortSignal.timeout(20000)
+        });
+        if (!response.ok) {
+          output.innerText = `HTTP error! Status: ${response.status} - IP Could not be found.`;
+        } else {
+          const data = await response.json();
+          output.innerText = data.ip_address;
+        }
+      } catch (error) {
+        if (error.name == "TimeoutError") {
+          output.innerText = `Couldn't get a response after 20 seconds - IP Could not be found.`;
+        } else {
+          output.innerText = `An error occured - IP Could not be found.`;
+        }
+      }
+    }
+
+    getIP();
+    
+    buttonAction.addEventListener("click", () => {
+      buttonAction.disabled = true;
+      getIP();
+      setTimeout(() => {
+        buttonAction.disabled = false;
+      }, 3000);
+    })
+  })();
+</script>
+{% endblock %}

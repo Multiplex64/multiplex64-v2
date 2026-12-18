@@ -1,0 +1,161 @@
+/*
+Layout Stylesheet
+*/
+
+body {
+  font-family: var(--font-body);
+  margin: 0;
+  padding: 0;
+}
+
+main {
+  position: fixed;
+  top: 2rem;
+  bottom: 0;
+  right: 0;
+  padding: 0;
+  transition: left 0.5s;
+  left: 0;
+  overflow-y: scroll;
+}
+
+main:has(._maxheight) {
+  display: grid;
+  overflow: hidden;
+}
+
+/* Top bar */
+
+#_topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: calc(2rem - 2px);
+  background-color: #eee;
+  width: 100%;
+  border-top: solid 1px;
+  border-bottom: solid 1px;
+  display: flex;
+  color: var(--color-body);
+  overflow: hidden;
+  align-items: center;
+}
+
+._topbutton {
+  font-family: "logo-font", "Courier New", Courier, monospace;
+  border: 0;
+  border-color: black;
+  background-color: #eee;
+  width: 2rem;
+  height: calc(2rem - 2px);
+  border-radius: 0;
+  font-size: 1.5rem;
+  overflow: hidden;
+  position: fixed;
+  color: var(--color-body);
+  display: block;
+  box-sizing: border-box;
+  line-height: calc(2rem - 2px);
+  text-align: center;
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+#_topbar,
+#_leftbar {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+._topbutton-left {
+  border-right: solid 1px;
+}
+
+._topbutton-right {
+  border-left: solid 1px;
+}
+
+#_search {
+  border-radius: 0;
+  border: 0;
+  left: 16rem;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  position: absolute;
+  padding: 0.5rem;
+}
+
+#_skipcontent {
+  font-size: 1rem;
+  left: 0;
+  width: 16rem;
+  z-index: -100;
+  text-decoration: underline;
+
+  &:focus {
+    z-index: 100;
+  }
+}
+
+#_homebutton {
+  width: 14rem;
+  left: 2rem;
+}
+
+/* Left bar */
+
+#_leftbar {
+  height: 100%;
+  width: 0px;
+  z-index: 100;
+  top: 2rem;
+  left: 0;
+  background-color: #eee;
+  overflow: hidden;
+  transition:
+    width 0.5s,
+    border 0s 0.5s;
+  position: fixed;
+  border-right: solid 0px;
+  white-space: nowrap;
+  text-align: left;
+}
+
+._leftbar-open #_leftbar {
+  transition:
+    width 0.5s,
+    border 0s 0s;
+  width: calc(16rem - 1px);
+  border-right: solid 1px;
+}
+
+._leftbar-open main {
+  left: 16rem;
+}
+
+/* Small screens */
+
+@media (max-width: 768px) {
+  ._leftbar-open #_leftbar {
+    width: 100%;
+  }
+
+  ._leftbar-open main {
+    left: 0;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  #_topbar>button:not(#_navbutton) {
+    display: none;
+  }
+
+  #_search {
+    border: 0;
+    left: 32px;
+    right: 0;
+  }
+}

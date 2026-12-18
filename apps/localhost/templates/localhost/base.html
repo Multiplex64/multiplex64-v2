@@ -1,0 +1,54 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="2l0UYaLJnpjnJpL1bFR3HM-eK2r5uEuIK7qoAEEjiqs" />
+  <meta name="author" content="Multiplex64" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site-name" content="Multiplex64" />
+  <meta property="og:image" content="https://multiplex64.pythonanywhere.com/static/logo.png" />
+  <title>{% block title %}localhost{% endblock %}</title>
+  <meta name="description" content="{% block description %}localhost Page{% endblock %}">
+  {% block canonical %}
+  <link rel="canonical" href="{{ CANONICAL_URL }}" />
+  {% endblock %}
+
+  <link rel="stylesheet" type="text/css" href="{% static 'base.css' %}" />
+  <link rel="stylesheet" type="text/css" href="{% static 'localhost/style.css' %}" />
+  <script type="text/javascript" src="{% static 'localhost/script.js' %}" defer></script>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'favicon/favicon-32x32.png' %}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{% static 'favicon/favicon-16x16.png' %}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'favicon/apple-touch-icon.png' %}">
+  <link rel="icon" href="{% static 'favicon/favicon.svg' %}" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Multiplex64",
+      "alternateName": ["Multiplex 64", "Mux64", "Mux 64"],
+      "url": "https://multiplex64.pythonanywhere.com/"
+    }
+    </script>
+</head>
+
+<body>
+  <nav id="_topbar_localhost">
+    <a class="_logo" href="{% url 'home:index' %}">Multiplex64</a> |
+    <a class="_logo_localhost" href="{% url 'localhost:index' %}">
+      localhost</a>{% if category is not None %}:<a class="_logo_localhost"
+      href="/localhost:{{category}}/">{{category}}</a>
+    {% elif post %}:<a class="_logo_localhost" 
+    href="/localhost:{{post.category}}/">{{post.category}}</a>{% endif %}
+  </nav>
+  <main id="_main">
+    {% block content %} {% endblock %}
+    {% block script %} {% endblock %}
+  </main>
+</body>
+
+</html>

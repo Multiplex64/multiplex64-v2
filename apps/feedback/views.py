@@ -1,0 +1,19 @@
+from django.shortcuts import redirect, render
+
+from .forms import FeedbackForm
+
+
+def feedback(request):
+    if request.method == "POST":
+        form = FeedbackForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect("feedback:success")
+    else:
+        form = FeedbackForm()
+
+    return render(request, "feedback/feedback.html", {"form": form})
+
+
+def success(request):
+    return render(request, "feedback/success.html")
