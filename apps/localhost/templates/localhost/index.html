@@ -20,6 +20,10 @@ Localhost - Multiplex64 community blog.
   {% for post in posts %}
   <div>
     <h2><a href="{% url 'localhost:post' post.pk %}">{{ post.title }}</a></h2>
+    <span>Created {{ post.created_date|date:"Y-m-d" }}</span> 
+    {% if post.created_date|date:"Y-m-d H:i" != post.updated_date|date:"Y-m-d H:i" %}
+    <span>- Updated {{ post.updated_date|date:"Y-m-d" }}</span> 
+    {% endif %}
     <p>{{ post.description }}</p>
   </div>
   {% empty %}

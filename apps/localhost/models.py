@@ -23,7 +23,7 @@ class Post(models.Model):
     )
     description = models.CharField(max_length=100)
     content = models.TextField()
-    creation_date = models.DateTimeField(auto_now_add=True)
+    created_date = models.DateTimeField(auto_now_add=True)
     updated_date = models.DateTimeField(auto_now=True)
 
     def __str__(self):
