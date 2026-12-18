@@ -9,9 +9,11 @@ class Category(models.IntegerChoices):
     SOFTWARE = 256, "Software"
     MATH = 314, "Mathematics"
     WEB = 404, "Internet"
+    ART = 1618, "Art"
     USA = 1776, "United States"
     EHS = 3600, "Emerald High School"
     CYBER = 4096, "Cybersecurity"
+
 
 class Post(models.Model):
     title = models.CharField(max_length=100)
