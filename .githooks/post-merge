@@ -1,8 +1,8 @@
 #!/bin/sh
 set -e
 if [ -f ".venv/bin/activate" ]; then
-    . ".venv/bin/activate"
+  . ".venv/bin/activate"
 elif [ -f ".venv/Scripts/activate" ]; then
-    . ".venv/Scripts/activate"
+  . ".venv/Scripts/activate"
 fi
 ./scripts/deploy.sh
