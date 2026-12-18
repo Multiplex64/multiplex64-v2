@@ -25,4 +25,5 @@ Set sitemap URLs through administration!
 If changing hostnames, find and replace it in all files as it is distributed in many locations.
 
 ## Platform Specific
+
 [PythonAnywhere](pythonanywhere/)

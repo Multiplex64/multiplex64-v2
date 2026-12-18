@@ -8,9 +8,9 @@ Localhost - Multiplex64 community blog.
 <div class="_standard">
   <div>
     <h2>{{ post.title }}</h2>
-    <span>Created {{ post.created_date|date:"Y-m-d" }}</span> 
+    <span>Created {{ post.created_date|date:"Y-m-d" }}</span>
     {% if post.created_date|date:"Y-m-d H:i" != post.updated_date|date:"Y-m-d H:i" %}
-    <span>- Updated {{ post.updated_date|date:"Y-m-d" }}</span> 
+    <span>- Updated {{ post.updated_date|date:"Y-m-d" }}</span>
     {% endif %}
     <p>{{ post.description }}</p>
     <p>{{ post.content|safe }}</p>

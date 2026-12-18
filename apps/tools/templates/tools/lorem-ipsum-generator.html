@@ -48,7 +48,7 @@ Lorem Ipsum Generator - generate a selectable amount of placeholder text.
       if (manual_action || checkAuto.checked) {
         output.value = "Loading...";
         const num = Number(inputMain.value)
-        if ( Number.isInteger(num) && num >= 1 && num <= 1000) {
+        if (Number.isInteger(num) && num >= 1 && num <= 1000) {
           const option = selectMain.value
           switch (option) {
             case "Words":

@@ -46,4 +46,6 @@ class ServicesPagesSitemap(Sitemap):
 
     def location(self, item):
         # Resolve URL
-        return reverse("services:service", kwargs={"template_name": item.rpartition(":")[2]})
+        return reverse(
+            "services:service", kwargs={"template_name": item.rpartition(":")[2]}
+        )

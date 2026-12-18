@@ -33,7 +33,6 @@ REDACTED_QUERY_PARAMS = {
     "client_secret",
     "signature",
     "sig",
-
     # Session & CSRF
     "session",
     "sessionid",
@@ -41,7 +40,6 @@ REDACTED_QUERY_PARAMS = {
     "csrftoken",
     "csrf_token",
     "csrfmiddlewaretoken",
-
     # OAuth / SSO / Magic Links
     "code",
     "state",
@@ -52,7 +50,6 @@ REDACTED_QUERY_PARAMS = {
     "invite_token",
     "otp",
     "pin",
-
     # Personally Identifiable Information (PII)
     "email",
     "e-mail",
@@ -74,7 +71,6 @@ REDACTED_QUERY_PARAMS = {
     "last_name",
     "full_name",
     "username",
-
     # Financial & Billing
     "card",
     "card_number",
@@ -133,7 +129,7 @@ class IpAddressMiddleware:
     def __call__(self, request):
         # Extract client IP
         # Runs using PythonAnywhere load balancers
-        x_real_ip = request.META.get('HTTP_X_REAL_IP')
+        x_real_ip = request.META.get("HTTP_X_REAL_IP")
         x_forwarded_for = request.META.get("HTTP_X_FORWARDED_FOR")
         if x_real_ip:
             client_ip = x_real_ip

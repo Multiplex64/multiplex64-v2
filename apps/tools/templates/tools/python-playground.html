@@ -81,9 +81,9 @@ Test Python code with this Python playground. Uses a Pyodide interpreter to run 
     function runPythonCode() {
       buttonAction.disabled = true;
       runQueue = runQueue
-        .catch(() => {}) // keep queue alive even if a previous run threw
+        .catch(() => { }) // keep queue alive even if a previous run threw
         .then(() => executeCode())
-        .catch(() => {}) // prevent unhandled rejection if Pyodide failed to load
+        .catch(() => { }) // prevent unhandled rejection if Pyodide failed to load
         .finally(() => {
           buttonAction.disabled = false;
         });
