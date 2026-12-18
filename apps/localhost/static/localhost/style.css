@@ -1,3 +1,9 @@
+body {
+  font-family: var(--font-body);
+  margin: 0;
+  padding: 0;
+}
+
 ._logo_localhost {
   font-family: "logo-font", "Courier New", Courier, monospace;
   font-weight: normal;

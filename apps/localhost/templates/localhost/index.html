@@ -22,6 +22,10 @@ Localhost - Multiplex64 community blog.
     <h2><a href="{% url 'localhost:post' post.pk %}">{{ post.title }}</a></h2>
     <p>{{ post.description }}</p>
   </div>
+  {% empty %}
+  <div>
+    No posts are here... yet.
+  </div>
   {% endfor %}
 </div>
 {% endblock %}
