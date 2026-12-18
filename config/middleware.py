@@ -11,8 +11,82 @@ from .utils import uuid7
 plaintext_logger = logging.getLogger("plaintext_request_logger")
 json_logger = logging.getLogger("json_request_logger")
 
-SENSITIVE_QUERY_PARAMS = {
+REDACTED_QUERY_PARAMS = {
+    # Authentication & Secrets
+    "password",
+    "passwd",
+    "pwd",
     "secret",
+    "secret_key",
+    "api_key",
+    "apikey",
+    "access_token",
+    "refresh_token",
+    "id_token",
+    "token",
+    "auth",
+    "authorization",
+    "bearer",
+    "jwt",
+    "key",
+    "private_key",
+    "client_secret",
+    "signature",
+    "sig",
+
+    # Session & CSRF
+    "session",
+    "sessionid",
+    "session_id",
+    "csrftoken",
+    "csrf_token",
+    "csrfmiddlewaretoken",
+
+    # OAuth / SSO / Magic Links
+    "code",
+    "state",
+    "nonce",
+    "magic_link",
+    "reset_token",
+    "verification_token",
+    "invite_token",
+    "otp",
+    "pin",
+
+    # Personally Identifiable Information (PII)
+    "email",
+    "e-mail",
+    "mail",
+    "phone",
+    "phone_number",
+    "mobile",
+    "ssn",
+    "social_security",
+    "dob",
+    "date_of_birth",
+    "birth_date",
+    "address",
+    "street",
+    "zip",
+    "zipcode",
+    "postal_code",
+    "first_name",
+    "last_name",
+    "full_name",
+    "username",
+
+    # Financial & Billing
+    "card",
+    "card_number",
+    "cc",
+    "cvv",
+    "cvc",
+    "exp",
+    "expiry",
+    "iban",
+    "account_number",
+    "routing_number",
+    "tax_id",
 }
 
 
@@ -28,7 +102,7 @@ def sanitize_query_string(query_dict) -> str:
     if not query_dict:
         return ""
     sanitized = {
-        k: ["[REDACTED]"] if k.lower() in SENSITIVE_QUERY_PARAMS else v
+        k: ["[REDACTED]"] if k.lower() in REDACTED_QUERY_PARAMS else v
         for k, v in query_dict.lists()
     }
     return urllib.parse.urlencode(sanitized, doseq=True)
@@ -137,7 +211,7 @@ class RequestLoggingMiddleware:
 
             safe_query = sanitize_query_string(request.GET)
             safe_path = sanitize_path(request.path)
-            full_safe_path = f"{safe_path}?{safe_query}" if safe_query else request.path
+            full_safe_path = f"{safe_path}?{safe_query}" if safe_query else safe_path
             plaintext_logger.info(
                 f"{(request.ip or '-').ljust(15)} "
                 f"{status_code} "
