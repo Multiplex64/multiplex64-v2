@@ -16,7 +16,7 @@ def category(request, category:int):
         print()
         raise Http404("Category does not exist")
     posts = Post.objects.filter(category=category)
-    return render(request, "localhost/index.html", {"posts": posts})
+    return render(request, "localhost/index.html", {"posts": posts, "category": category})
 
 
 def post(request, pk):
