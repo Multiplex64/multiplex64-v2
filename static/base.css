@@ -213,11 +213,6 @@ Content styles
   overflow-x: auto;
 }
 
-main:has(._maxheight) {
-  display: grid;
-  overflow: hidden;
-}
-
 ._center {
   text-align: center;
 }
@@ -229,7 +224,7 @@ main:has(._maxheight) {
   text-decoration: underline;
 }
 
-._2rem-line-height {
+._2rem {
   line-height: 2rem;
 }
 

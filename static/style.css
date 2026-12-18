@@ -19,6 +19,11 @@ main {
   overflow-y: scroll;
 }
 
+main:has(._maxheight) {
+  display: grid;
+  overflow: hidden;
+}
+
 /* Top bar */
 
 #_topbar {
