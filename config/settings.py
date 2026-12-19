@@ -55,6 +55,7 @@ INSTALLED_APPS = [
     "apps.tools",
     "apps.services",
     "apps.localhost",
+    "apps.subtree",
     "apps.feedback",
     # "apps.pricing",
     "apps.updater",

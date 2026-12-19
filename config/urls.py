@@ -48,8 +48,8 @@ redirect_redirects = {
 
 
 def custom404(request, exception):
-    if request.path.startswith("/alt/"):
-        return render(request, "alt.html", status=404)
+    # if request.path.startswith("/alt/"):
+    #     return render(request, "alt.html", status=404)
     if request.path.startswith(("/localhost/", "/localhost:")):
         return render(request, "localhost/404.html", status=404)
     return render(request, "404.html", status=404)
@@ -76,6 +76,7 @@ urlpatterns = [
     path("services/", include("apps.services.urls")),
     path("localhost/", include("apps.localhost.urls")),
     path("localhost:<int:category>/", apps.localhost.views.category, name="localhost"),
+    path("alt/", include("apps.subtree.urls")),
     path("feedback/", include("apps.feedback.urls")),
     # path("pricing/", include("apps.pricing.urls")),
     # Sitemaps
