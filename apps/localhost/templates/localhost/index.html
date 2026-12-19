@@ -12,9 +12,13 @@ Localhost - Multiplex64 community blog.
       href="/localhost:{{category}}/">{{category}}</span>{% endif %}
   </h1>
   <p>
+    {% if category is not None %}
+      <span>{{ category.description }}</span> 
+    {% else %}
     <span class="_logo_localhost">localhost</span> is a sort of blog for the community around Multiplex64.
     <br>
     Development news, school stuff, and more will be put on here.
+    {% endif %}
   </p>
   {% for post in posts %}
   <div>
