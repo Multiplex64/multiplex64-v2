@@ -3,10 +3,11 @@ from django.db import models
 
 class Category(models.IntegerChoices):
     NONE = 0, "None"
-    CALIFORNIA = 31, "California"
+    CA = 31, "California"
     MUX64 = 64, "Multiplex64"
     EMBEDDED = 255, "Embedded Systems"
-    SOFTWARE = 256, "Software"
+    CS = 256, "Software"
+    EE = 303, "Electrical Engineering"
     MATH = 314, "Mathematics"
     WEB = 404, "Internet"
     ART = 1618, "Art"
@@ -18,10 +19,11 @@ class Category(models.IntegerChoices):
     def description(self) -> str:
         descriptions = {
             self.NONE: "Uncategorized posts.",
-            self.CALIFORNIA: "Posts about California places, news, and life.",
+            self.CA: "Posts about California places, news, and life.",
             self.MUX64: "Projects and notes related to Multiplex64.",
             self.EMBEDDED: "Microcontrollers, firmware, and hardware.",
-            self.SOFTWARE: "Programming, tools, and application development.",
+            self.CS: "Programming, tools, and application development.",
+            self.EE: "Circuitry, electronics, and power management.",
             self.MATH: "Math concepts, proofs, and problem solving.",
             self.WEB: "Web technologies, protocols, and the internet.",
             self.ART: "Visual design, drawing, and creative work.",
