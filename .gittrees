@@ -1,4 +1,4 @@
 [subtree "rel"]
   url = https://github.com/multiplex64/REL/
-  path = subtree/rel/
+  path = hosted/rel/
   branch = main
