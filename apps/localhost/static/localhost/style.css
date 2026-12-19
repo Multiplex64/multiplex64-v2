@@ -13,8 +13,7 @@ body {
 
 #_topbar_localhost {
   font-family: "logo-font", "Courier New", Courier, monospace;
-  text-align: center;
-
+  margin: auto;
   a {
     color: black;
   }

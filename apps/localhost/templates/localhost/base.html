@@ -38,11 +38,13 @@
 
 <body>
   <nav id="_topbar_localhost">
-    <a class="_logo" href="{% url 'home:index' %}">Multiplex64</a> |
-    <a class="_logo_localhost" href="{% url 'localhost:index' %}">
-      localhost</a>{% if category is not None %}:<a class="_logo_localhost"
-      href="/localhost:{{category}}/">{{category}}</a>
-    {% endif %}
+    <div class="_standard">
+      <a class="_logo" href="{% url 'home:index' %}">Multiplex64</a> -
+      <a class="_logo_localhost" href="{% url 'localhost:index' %}">
+        localhost</a>{% if category is not None %}:<a class="_logo_localhost"
+        href="/localhost:{{category}}/">{{category}}</a>
+      {% endif %}
+    </div>
   </nav>
   <main id="_main">
     {% block content %} {% endblock %}
