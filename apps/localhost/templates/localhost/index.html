@@ -12,14 +12,27 @@ Localhost - Multiplex64 community blog.
       href="/localhost:{{category}}/">{{category}}</span>{% endif %}
   </h1>
   <p>
-    {% if category is not None %}
-      <span>{{ category.description }}</span> 
-    {% else %}
+    {% if category is None %}
     <span class="_logo_localhost">localhost</span> is a sort of blog for the community around Multiplex64.
     <br>
     Development news, school stuff, and more will be put on here.
+    {% else %}
+    <span>{{ category.description }}</span>
     {% endif %}
   </p>
+  <div>
+    <select id="select-filter">
+      {% if category is None %}
+      <option value="/localhost/" selected>Filter by category</option>
+      {% else %}
+      <option value="/localhost/">All Categories</option>
+      {% endif %}
+      {% for value, label in categories %}
+      <option value="/localhost:{{value}}/" {% if value == category %} selected {% endif %}>:{{value}} - {{label}}
+      </option>
+      {% endfor %}
+    </select>
+  </div>
   {% for post in posts %}
   <div>
     <h2><a href="{% url 'localhost:post' post.pk %}">{{ post.title }}</a></h2>
