@@ -16,10 +16,11 @@ to avoid polluting global namespace
       }
     });
   }
+
   // Get page content as json
   async function getPageContent(url) {
-    fetchUrl = new URL(url, window.location.href)
-    fetchUrl.searchParams.set('t', 'ppr');
+    fetchUrl = new URL(url, window.location.href);
+    fetchUrl.searchParams.set("t", "ppr");
     const response = await fetch(fetchUrl, {
       method: "GET",
       headers: {
@@ -27,15 +28,78 @@ to avoid polluting global namespace
       },
     });
     const data = await response.json();
-    return data
+    return data;
   }
-  // Script to be run every time new page is navigated to
-  function load() {}
+
+  async function setPageContent(content) {
+    document.querySelector("main").innerHTML = content.content;
+    title = content.title || "Multiplex64 Page";
+    document.title = title;
+    // document
+    //   .querySelector('meta[property="og:title"]')
+    //   .setAttribute("content", title);
+    description = content.description || "Multiplex64 Page";
+    document
+      .querySelector('meta[name="description"]')
+      .setAttribute("content", description);
+    // document
+    //   .querySelector('meta[property="og:description"]')
+    //   .setAttribute("content", description);
+    load();
+  }
+
   // Navigate to a page without full reload
   window._goto = async function (loc, history = true) {
-    data = await getPageContent(loc)
+    if (/^(?:[a-z]+:)|^(\/alt)/.test(loc)) {
+      /*
+      Confirm box disabled
+      userConfirm = confirm("You are leaving Multiplex64. Are you sure you want to proceed?");
+      if (userConfirm) {
+        window.location.href = loc
+      }
+      */
+      window.location.href = loc;
+    } else {
+      // Try to load page
+      try {
+        const data = await getPageContent(loc);
+        setPageContent(data);
+      } catch (error) {
+        setPageContent({ content: "error 404" });
+      }
+
+      if (
+        window.location.href !== new URL(loc, window.location.href).href &&
+        history == true
+      ) {
+        window.history.pushState({}, "", loc);
+      }
+    }
   };
+
+  // Script to be run every time new page is navigated to
+  function load() {
+    // Override anchors
+    anchors = document.querySelectorAll("a");
+    for (var i = 0; i < anchors.length; i++) {
+      anchor = anchors[i];
+      if (!anchor.classList.contains("_normal")) {
+        anchor.classList.add("_normal");
+        if (!/^(#|javascript:)/.test(anchor.getAttribute("href"))) {
+          anchor.addEventListener(
+            "click",
+            function (e) {
+              _goto(this.getAttribute("href"));
+              e.preventDefault();
+            },
+            false,
+          );
+        }
+      }
+    }
+  }
+
   // Run load script on first page load
   load();
-  window.test = getPageContent
+  window.test = getPageContent;
 }
