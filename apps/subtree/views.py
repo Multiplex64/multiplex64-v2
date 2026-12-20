@@ -40,7 +40,7 @@ def subtree(request, path="", document_root=None):
         raise RuntimeError("Document root not configured!")
 
     full_path = Path(safe_join(document_root, path))
-    rel_path = path.lstrip("/")
+    rel_path = path.strip("/")
 
     if full_path.is_file():
         return serve(request, rel_path, document_root=document_root)
@@ -52,9 +52,9 @@ def subtree(request, path="", document_root=None):
                 return serve(request, target, document_root=document_root)
         return error404(request, path, document_root)
 
-    for index in (".html", ".htm"):
-        target = f"{full_path}{index}"
+    for suffix in (".html", ".htm"):
+        target = full_path.with_suffix(suffix)
         if Path(target).is_file():
-            return serve(request, f"{rel_path}.html", document_root=document_root)
+            return serve(request, f"{rel_path}{suffix}", document_root=document_root)
 
     return error404(request, path, document_root)
