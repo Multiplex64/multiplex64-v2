@@ -35,16 +35,16 @@ to avoid polluting global namespace
     document.querySelector("main").innerHTML = content.content;
     title = content.title || "Multiplex64 Page";
     document.title = title;
-    // document
-    //   .querySelector('meta[property="og:title"]')
-    //   .setAttribute("content", title);
+    document
+      .querySelector('meta[property="og:title"]')
+      .setAttribute("content", title);
     description = content.description || "Multiplex64 Page";
     document
       .querySelector('meta[name="description"]')
       .setAttribute("content", description);
-    // document
-    //   .querySelector('meta[property="og:description"]')
-    //   .setAttribute("content", description);
+    document
+      .querySelector('meta[property="og:description"]')
+      .setAttribute("content", description);
     load();
   }
 
