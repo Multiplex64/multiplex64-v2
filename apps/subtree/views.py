@@ -40,18 +40,21 @@ def subtree(request, path="", document_root=None):
         raise RuntimeError("Document root not configured!")
 
     full_path = Path(safe_join(document_root, path))
+    rel_path = path.lstrip("/")
 
     if full_path.is_file():
-        # Serve directly if exists
-        return serve(request, path, document_root=document_root)
-    elif full_path.is_dir():
-        # If path is a folder, serve index file
-        if (full_path / "index.html").is_file():
-            path = f"{path.rstrip('/')}/index.html".lstrip("/")
-        elif (full_path / "index.htm").is_file():
-            path = f"{path.rstrip('/')}/index.htm".lstrip("/")
-        else:
-            return error404(request, path, document_root)
-        return serve(request, path, document_root=document_root)
-    else:
+        return serve(request, rel_path, document_root=document_root)
+
+    if full_path.is_dir():
+        for index in ("index.html", "index.htm"):
+            if (full_path / index).is_file():
+                target = (Path(rel_path) / index).as_posix()
+                return serve(request, target, document_root=document_root)
         return error404(request, path, document_root)
+
+    for index in (".html", ".htm"):
+        target = f"{full_path}{index}"
+        if Path(target).is_file():
+            return serve(request, f"{rel_path}.html", document_root=document_root)
+
+    return error404(request, path, document_root)
