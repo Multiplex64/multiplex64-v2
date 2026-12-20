@@ -60,6 +60,7 @@ def custom403(request, exception=None):
 def custom500(request):
     return TemplateResponse(request, "500.html", status=500)
 
+
 # Sitemaps
 sitemaps = {
     "home-index": HomeIndexSitemap,

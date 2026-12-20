@@ -17,9 +17,17 @@ def error404(request, path, document_root):
     ]
     for folder in folders:
         if (folder / "200.html").is_file():
-            return serve(request, (folder / "200.html").relative_to(parent_path).as_posix(), document_root=document_root)
+            return serve(
+                request,
+                (folder / "200.html").relative_to(parent_path).as_posix(),
+                document_root=document_root,
+            )
         if (folder / "404.html").is_file():
-            response = serve(request, (folder / "404.html").relative_to(parent_path).as_posix(), document_root=document_root)
+            response = serve(
+                request,
+                (folder / "404.html").relative_to(parent_path).as_posix(),
+                document_root=document_root,
+            )
             response.status_code = 404
             return response
     response = serve(request, "404.html", document_root=document_root)
