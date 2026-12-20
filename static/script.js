@@ -49,17 +49,31 @@ to avoid polluting global namespace
     {
       const scriptArea = document.querySelector("#_scripts");
       scriptArea.innerHTML = content.script;
-      Array.from(scriptArea.querySelectorAll("script")).forEach(
-        (oldScriptEl) => {
-          const newScriptEl = document.createElement("script");
-          Array.from(oldScriptEl.attributes).forEach((attr) => {
-            newScriptEl.setAttribute(attr.name, attr.value);
+      const scripts = Array.from(scriptArea.querySelectorAll("script"));
+
+      for (const oldScriptEl of scripts) {
+        const newScriptEl = document.createElement("script");
+
+        // Copy all attributes (src, type, integrity, crossorigin, etc.)
+        Array.from(oldScriptEl.attributes).forEach((attr) => {
+          newScriptEl.setAttribute(attr.name, attr.value);
+        });
+
+        if (oldScriptEl.src) {
+          // External script: force sequential order and wait for it to load
+          newScriptEl.async = false;
+          const loadPromise = new Promise((resolve, reject) => {
+            newScriptEl.onload = resolve;
+            newScriptEl.onerror = reject;
           });
-          const scriptText = document.createTextNode(oldScriptEl.innerHTML);
-          newScriptEl.appendChild(scriptText);
           oldScriptEl.parentNode.replaceChild(newScriptEl, oldScriptEl);
-        },
-      );
+          await loadPromise;
+        } else {
+          // Inline script: only append text when there is no src
+          newScriptEl.textContent = oldScriptEl.textContent;
+          oldScriptEl.parentNode.replaceChild(newScriptEl, oldScriptEl);
+        }
+      }
     }
     load();
   }
