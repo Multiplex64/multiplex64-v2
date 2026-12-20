@@ -60,8 +60,10 @@
   </nav>
   <main id="_main">
     {% block content %} {% endblock %}
-    {% block script %} {% endblock %}
   </main>
+  <div id="_scripts" hidden>
+    {% block script %} {% endblock %}
+  </div>
 </body>
 
 </html>

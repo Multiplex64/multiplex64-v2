@@ -45,6 +45,22 @@ to avoid polluting global namespace
     document
       .querySelector('meta[property="og:description"]')
       .setAttribute("content", description);
+    if (content.script);
+    {
+      const scriptArea = document.querySelector("#_scripts");
+      scriptArea.innerHTML = content.script;
+      Array.from(scriptArea.querySelectorAll("script")).forEach(
+        (oldScriptEl) => {
+          const newScriptEl = document.createElement("script");
+          Array.from(oldScriptEl.attributes).forEach((attr) => {
+            newScriptEl.setAttribute(attr.name, attr.value);
+          });
+          const scriptText = document.createTextNode(oldScriptEl.innerHTML);
+          newScriptEl.appendChild(scriptText);
+          oldScriptEl.parentNode.replaceChild(newScriptEl, oldScriptEl);
+        },
+      );
+    }
     load();
   }
 
@@ -100,6 +116,8 @@ to avoid polluting global namespace
   }
 
   // Run load script on first page load
+  window.addEventListener("popstate", function () {
+    _goto(window.location.pathname, false);
+  });
   load();
-  window.test = getPageContent;
 }
