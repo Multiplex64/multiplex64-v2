@@ -4,6 +4,10 @@ import time
 import uuid
 from datetime import UTC, datetime
 
+from django.template import Context, RequestContext, loader
+from django.template.backends.django import Template as DjangoTemplateBackend
+from django.template.loader_tags import BlockNode, ExtendsNode
+
 
 # Format log time into ISO 8601
 class ISO8601Formatter(logging.Formatter):
@@ -35,3 +39,31 @@ def uuid7() -> uuid.UUID:
     uuid_int |= 0x2 << 62
 
     return uuid.UUID(int=uuid_int)
+
+
+# Extract {% block %} elements from Django template
+def extract_blocks(
+    template_name: str, context_dict=None, request=None
+) -> dict[str, str]:
+    wrapped = loader.get_template(template_name)
+    if not isinstance(wrapped, DjangoTemplateBackend):
+        raise TypeError(f"Expected Django template backend, got {type(wrapped)}")
+    django_template = wrapped.template
+
+    if request:
+        context = RequestContext(request, context_dict or {})
+    else:
+        context = Context(context_dict or {})
+
+    nodes = django_template.nodelist
+    extends_nodes = nodes.get_nodes_by_type(ExtendsNode)
+    if extends_nodes and isinstance(extends_nodes[0], ExtendsNode):
+        nodes = extends_nodes[0].nodelist
+
+    blocks: dict[str, str] = {}
+    with context.bind_template(django_template):
+        for node in nodes.get_nodes_by_type(BlockNode):
+            if isinstance(node, BlockNode):
+                blocks[node.name] = node.render(context).strip()
+
+    return blocks
