@@ -65,16 +65,16 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
-    "config.middleware.IpAddressMiddleware",
-    "config.middleware.RequestUUIDMiddleware",
+    "apps.core.middleware.IpAddressMiddleware",
+    "apps.core.middleware.RequestUUIDMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
-    "config.middleware.RequestLoggingMiddleware",
-    "config.middleware.PartialRefreshMiddleware",
+    "apps.core.middleware.RequestLoggingMiddleware",
+    "apps.core.middleware.PartialRefreshMiddleware",
 ]
 
 # Templates
@@ -89,7 +89,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
-                "config.context_processors.canonical_url",
+                "apps.core.context_processors.canonical_url",
             ],
         },
     },
@@ -167,12 +167,12 @@ LOGGING = {
     "disable_existing_loggers": False,
     "formatters": {
         "verbose": {
-            "()": "config.utils.ISO8601Formatter",
+            "()": "apps.core.utils.ISO8601Formatter",
             "format": "{asctime} {levelname} {name} {module}:{lineno} - {message}",
             "style": "{",
         },
         "timestamp": {
-            "()": "config.utils.ISO8601Formatter",
+            "()": "apps.core.utils.ISO8601Formatter",
             "format": "{asctime} - {message}",
             "style": "{",
         },
