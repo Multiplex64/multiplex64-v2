@@ -16,11 +16,14 @@ to avoid polluting global namespace
       }
     });
   }
+  // Get page content as json
   async function getPageContent(url) {
-    const response = await fetch(url, {
+    fetchUrl = new URL(url, window.location.href)
+    fetchUrl.searchParams.set('t', 'ppr');
+    const response = await fetch(fetchUrl, {
       method: "GET",
       headers: {
-        "X-Partial-Refresh": "custom-value",
+        "X-Partial-Request": "true",
       },
     });
     const data = await response.json();
@@ -29,7 +32,10 @@ to avoid polluting global namespace
   // Script to be run every time new page is navigated to
   function load() {}
   // Navigate to a page without full reload
-  window._goto = async function (loc, history = true) {};
+  window._goto = async function (loc, history = true) {
+    data = await getPageContent(loc)
+  };
   // Run load script on first page load
   load();
+  window.test = getPageContent
 }

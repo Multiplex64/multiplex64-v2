@@ -261,16 +261,17 @@ class PartialRefreshMiddleware:
 
     def __call__(self, request):
         response = self.get_response(request)
-        if request.headers.get("X-Partial-Request") == "true":
+        if request.headers.get("X-Partial-Request") == "true" and isinstance(response, TemplateResponse):
             template_name = response.template_name
             # TemplateResponse.template_name can sometimes be a list/tuple
             if isinstance(template_name, (list, tuple)):
                 template_name = template_name[0]
 
-            blocks = extract_blocks(
-                template_name=template_name,
-                context_dict=response.context_data,
-                request=request,
-            )
-            return JsonResponse(blocks)
+            if isinstance(template_name, str):
+                blocks = extract_blocks(
+                    template_name=template_name,
+                    context_dict=response.context_data,
+                    request=request,
+                )
+                return JsonResponse(blocks, status=response.status_code)
         return response
