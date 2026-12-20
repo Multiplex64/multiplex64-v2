@@ -4,9 +4,11 @@ import logging
 import time
 import urllib.parse
 
+from django.http import JsonResponse
+from django.template.response import TemplateResponse
 from django.utils.crypto import salted_hmac
 
-from .utils import uuid7
+from .utils import extract_blocks, uuid7
 
 plaintext_logger = logging.getLogger("plaintext_request_logger")
 json_logger = logging.getLogger("json_request_logger")
@@ -251,3 +253,24 @@ class RequestLoggingMiddleware:
                 log_payload["error"] = exc_info
 
             json_logger.info(json.dumps(log_payload, separators=(",", ":")))
+
+
+class PartialRefreshMiddleware:
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        response = self.get_response(request)
+        if request.headers.get("X-Partial-Request") == "true":
+            template_name = response.template_name
+            # TemplateResponse.template_name can sometimes be a list/tuple
+            if isinstance(template_name, (list, tuple)):
+                template_name = template_name[0]
+
+            blocks = extract_blocks(
+                template_name=template_name,
+                context_dict=response.context_data,
+                request=request,
+            )
+            return JsonResponse(blocks)
+        return response

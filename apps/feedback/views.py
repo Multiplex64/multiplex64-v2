@@ -1,4 +1,5 @@
-from django.shortcuts import redirect, render
+from django.shortcuts import redirect
+from django.template.response import TemplateResponse
 
 from .forms import FeedbackForm
 
@@ -12,8 +13,8 @@ def feedback(request):
     else:
         form = FeedbackForm()
 
-    return render(request, "feedback/feedback.html", {"form": form})
+    return TemplateResponse(request, "feedback/feedback.html", {"form": form})
 
 
 def success(request):
-    return render(request, "feedback/success.html")
+    return TemplateResponse(request, "feedback/success.html")

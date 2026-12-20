@@ -1,21 +1,21 @@
-from django.shortcuts import render
+from django.template.response import TemplateResponse
 
 
 def index(request):
-    return render(request, "home/index.html")
+    return TemplateResponse(request, "home/index.html")
 
 
 def about(request):
-    return render(request, "home/about.html")
+    return TemplateResponse(request, "home/about.html")
 
 
 def contact(request):
-    return render(request, "home/contact.html")
+    return TemplateResponse(request, "home/contact.html")
 
 
 def roadmap(request):
-    return render(request, "home/roadmap.html")
+    return TemplateResponse(request, "home/roadmap.html")
 
 
 def changelog(request):
-    return render(request, "home/changelog.html")
+    return TemplateResponse(request, "home/changelog.html")

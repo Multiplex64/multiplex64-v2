@@ -1,12 +1,13 @@
 from django.http import Http404
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404
+from django.template.response import TemplateResponse
 
 from .models import Category, Post
 
 
 def index(request):
     posts = Post.objects.all()
-    return render(
+    return TemplateResponse(
         request,
         "localhost/index.html",
         {
@@ -22,7 +23,7 @@ def category(request, category: int):
     except ValueError:
         raise Http404("Category does not exist")
     posts = Post.objects.filter(category=category)
-    return render(
+    return TemplateResponse(
         request,
         "localhost/index.html",
         {
@@ -36,6 +37,6 @@ def category(request, category: int):
 def post(request, pk):
     post_obj = get_object_or_404(Post, pk=pk)
     category = Category(post_obj.category)
-    return render(
+    return TemplateResponse(
         request, "localhost/post.html", {"post": post_obj, "category": category}
     )

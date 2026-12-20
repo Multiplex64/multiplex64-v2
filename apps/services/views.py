@@ -1,10 +1,10 @@
 from django.http import Http404
-from django.shortcuts import render
 from django.template import TemplateDoesNotExist
+from django.template.response import TemplateResponse
 
 
 def index(request):
-    return render(request, "services/index.html")
+    return TemplateResponse(request, "services/index.html")
 
 
 def service(request, template_name):
@@ -14,6 +14,6 @@ def service(request, template_name):
     full_path = f"services/{template_name}.html"
 
     try:
-        return render(request, full_path)
+        return TemplateResponse(request, full_path)
     except TemplateDoesNotExist:
         raise Http404("Template does not exist")

@@ -1,5 +1,5 @@
-from django.shortcuts import render
+from django.template.response import TemplateResponse
 
 
 def index(request):
-    return render(request, "pricing/index.html")
+    return TemplateResponse(request, "pricing/index.html")

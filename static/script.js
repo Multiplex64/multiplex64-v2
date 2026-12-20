@@ -16,6 +16,16 @@ to avoid polluting global namespace
       }
     });
   }
+  async function getPageContent(url) {
+    const response = await fetch(url, {
+      method: "GET",
+      headers: {
+        "X-Partial-Refresh": "custom-value",
+      },
+    });
+    const data = await response.json();
+    return data
+  }
   // Script to be run every time new page is navigated to
   function load() {}
   // Navigate to a page without full reload

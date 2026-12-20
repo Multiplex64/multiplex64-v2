@@ -19,7 +19,7 @@ from pathlib import Path
 
 from django.contrib import admin
 from django.contrib.sitemaps.views import sitemap
-from django.shortcuts import render
+from django.template.response import TemplateResponse
 from django.urls import include, path, re_path
 from django.views.generic.base import RedirectView
 from django.views.static import serve
@@ -49,8 +49,8 @@ redirect_redirects = {
 
 def custom404(request, exception):
     if request.path.startswith(("/localhost/", "/localhost:")):
-        return render(request, "localhost/404.html", status=404)
-    return render(request, "404.html", status=404)
+        return TemplateResponse(request, "localhost/404.html", status=404)
+    return TemplateResponse(request, "404.html", status=404)
 
 
 # Sitemaps

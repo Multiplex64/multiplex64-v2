@@ -1,12 +1,12 @@
 from pathlib import Path
 
-from django.shortcuts import render
+from django.template.response import TemplateResponse
 from django.utils._os import safe_join
 from django.views.static import serve
 
 
 def index(request):
-    return render(request, "subtree/index.html")
+    return TemplateResponse(request, "subtree/index.html")
 
 
 def error404(request, path, document_root):
