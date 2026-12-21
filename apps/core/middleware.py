@@ -1,9 +1,11 @@
 import datetime
+import ipaddress
 import json
 import logging
 import time
 import urllib.parse
 
+from django.conf import settings
 from django.http import JsonResponse
 from django.template.response import TemplateResponse
 from django.utils.crypto import salted_hmac
@@ -129,16 +131,25 @@ class IpAddressMiddleware:
         self.get_response = get_response
 
     def __call__(self, request):
-        # Extract client IP
-        # Runs using PythonAnywhere load balancers
-        x_real_ip = request.META.get("HTTP_X_REAL_IP")
-        x_forwarded_for = request.META.get("HTTP_X_FORWARDED_FOR")
-        if x_real_ip:
-            client_ip = x_real_ip
-        elif x_forwarded_for:
-            client_ip = x_forwarded_for.split(",")[-1].strip()
-        else:
-            client_ip = request.META.get("REMOTE_ADDR")
+        # Only honor forwarded IP headers from explicitly trusted proxies.
+        remote_addr = request.META.get("REMOTE_ADDR")
+        client_ip = remote_addr
+        if remote_addr in getattr(settings, "TRUSTED_PROXY_IPS", []):
+            for header in ("HTTP_X_REAL_IP", "HTTP_X_FORWARDED_FOR"):
+                value = request.META.get(header)
+                if not value:
+                    continue
+                candidate = (
+                    value.strip()
+                    if header == "HTTP_X_REAL_IP"
+                    else value.split(",")[-1].strip()
+                )
+                try:
+                    ipaddress.ip_address(candidate)
+                    client_ip = candidate
+                    break
+                except ValueError:
+                    continue
         request.ip = client_ip
 
         response = self.get_response(request)
