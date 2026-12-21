@@ -79,19 +79,15 @@ Test HTML code snippets with this HTML playground. Uses and iframe-based system 
       const blobUrl = URL.createObjectURL(blob);
 
       // Open the blob URL in a new tab
-      tab = window.open(blobUrl, '_blank');
+      const tab = window.open(blobUrl, '_blank');
       if (!tab) {
         URL.revokeObjectURL(blobUrl);
         return null;
       }
-      
-      tab.addEventListener(
-        "load",
-        () => {
-          URL.revokeObjectURL(blobUrl);
-        },
-        { once: true }
-      );
+
+      // Keep the blob available long enough for the new tab to navigate,
+      // while still guaranteeing cleanup if no load event can be observed.
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
     })
 
     insertHTML(true);
