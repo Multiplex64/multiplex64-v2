@@ -38,8 +38,9 @@ echo ""
 echo "Setting WSGI"
 cp ~/Multiplex64/config/wsgi.py "/var/www/${USER}_pythonanywhere_com_wsgi.py"
 
-# Restart server
+# Restart the server
 echo "Starting Server"
 touch "/var/www/${USER}_pythonanywhere_com_wsgi.py"
+
 echo "Installation Complete!"
 rm -- "$SCRIPT_PATH"
