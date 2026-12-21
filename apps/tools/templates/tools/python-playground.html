@@ -15,16 +15,17 @@ Test Python code with this Python playground. Uses a Pyodide interpreter to run 
         Python Input -
         <button id="button-action">Go!</button>
       </div>
-      <textarea id="html-input"
+      <textarea id="input-code"
         style="height:100%;resize:none;font-family: 'Courier New', Courier, monospace;">print("Hello, world!")</textarea>
     </div>
     <div style="background-color: black;width: 4px;border:4px solid white;height: calc(100% - 8px);cursor: col-resize;"
       id="center"></div>
-    <div style="display:grid;grid-template-rows:24px 1fr;flex: 1;" id="right">
+    <div style="display:grid;grid-template-rows:24px 1fr 32px;flex: 1;" id="right">
       <div>
         Output
       </div>
       <pre id='output-pre' style="height:100%;resize:none;margin:0;" class="_border"></pre>
+      <input id="input-python" placeholder="Input text here">
     </div>
   </div>
 </div>
@@ -34,7 +35,8 @@ Test Python code with this Python playground. Uses a Pyodide interpreter to run 
 <script>
   (function () {
     const buttonAction = document.getElementById('button-action');
-    const inputMain = document.getElementById('html-input');
+    const inputMain = document.getElementById('input-code');
+    const inputPython = document.getElementById('input-python');
     const output = document.getElementById("output-pre");
 
     let pyodideReadyPromise = null;
@@ -60,19 +62,71 @@ Test Python code with this Python playground. Uses a Pyodide interpreter to run 
 
     pyodideReadyPromise = loadPyodideEnvironment().catch(() => null);
 
+    function waitForInput(promptText = "") {
+      if (promptText) {
+        output.textContent += promptText;
+      }
+      inputPython.focus();
+      return new Promise((resolve) => {
+        function onKeyDown(e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            const value = inputPython.value;
+            inputPython.value = "";
+            output.textContent += value + "\n";
+            inputPython.removeEventListener("keydown", onKeyDown);
+            resolve(value);
+          }
+        }
+        inputPython.addEventListener("keydown", onKeyDown);
+      });
+    }
+
     async function executeCode() {
       const pyodide = await loadPyodideEnvironment();
       const code = inputMain.value;
+      const decoder = new TextDecoder();
+      let lastOutput = "";
 
       pyodide.setStdout({
-        batched: (msg) => {
-          output.textContent += msg + "\n";
+        raw: (charCode) => {
+          const char = decoder.decode(new Uint8Array([charCode]), { stream: true });
+          output.textContent += char;
+          lastOutput += char;
+        },
+        isatty: true
+      });
+
+      pyodide.setStdin({
+        stdin: () => {
+          const promptText = lastOutput;
+          lastOutput = "";
+          return window.prompt(promptText);
         }
       });
 
       output.textContent = "";
       try {
-        await pyodide.runPythonAsync(code);
+        // Expose the async JS helper to Python
+        pyodide.globals.set("_js_wait_for_input", waitForInput);
+
+        // Override Python's input() with an async version
+        await pyodide.runPythonAsync(`
+import builtins
+async def _async_input(prompt=""):
+    return await _js_wait_for_input(str(prompt))
+builtins.input = _async_input
+`);
+
+        // Add "await" before bare input(...) calls so users don't have to type it
+        const transformedCode = code.replace(/(?<!await\s)(?<!\.)\binput\s*\(/g, "await input(");
+
+        output.textContent = "";
+        try {
+          await pyodide.runPythonAsync(transformedCode);
+        } catch (err) {
+          output.textContent += err;
+        }
       } catch (err) {
         output.textContent += err;
       }
