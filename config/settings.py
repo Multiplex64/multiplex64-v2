@@ -17,7 +17,6 @@ if ENVIRONMENT == "dev":
         "ALLOWED_HOSTS",
         default=[".localhost", "127.0.0.1", "[::1]"],  # type: ignore[arg-type]
     )
-    TRUSTED_PROXY_IPS = env.list("TRUSTED_PROXY_IPS", default=[])  # type: ignore[arg-type]
     SECRET_KEY = env.str(
         "SECRET_KEY", default="insecure-dev-key-never-use-in-prod-0123456789ABCDEF"
     )
@@ -27,7 +26,6 @@ else:
     SECURE_SSL_REDIRECT = True
     WHITENOISE_DISABLE = False
     ALLOWED_HOSTS = env.list("ALLOWED_HOSTS")
-    TRUSTED_PROXY_IPS = env.list("TRUSTED_PROXY_IPS", default=[])  # type: ignore[arg-type]
     SECRET_KEY = env.str("SECRET_KEY")
     SECRET_DIR = env.str("SECRET_DIR")
 
