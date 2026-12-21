@@ -95,7 +95,19 @@ to avoid polluting global namespace
         const data = await getPageContent(loc);
         setPageContent(data);
       } catch (error) {
-        setPageContent({ content: "error 404" });
+        msg = "Check your internet connection."
+        if (!navigator.onLine) {
+          msg = "Your browser is offline. Connect to the internet and try again."
+        }
+        setPageContent({
+          content: `
+<div class="_standard">
+<h1>Uh Oh!</h1>
+<p>
+We couldn't connect you to our server. ${msg}
+</p>
+</div>`,
+        });
       }
 
       if (
