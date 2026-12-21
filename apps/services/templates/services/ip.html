@@ -33,16 +33,16 @@ Find you IP address as seen by our servers. Verify if your proxy or VPN is worki
           signal: AbortSignal.timeout(20000)
         });
         if (!response.ok) {
-          output.innerText = `HTTP error! Status: ${response.status} - IP Could not be found.`;
+          output.innerText = `Error - Status: ${response.status}`;
         } else {
           const data = await response.json();
           output.innerText = data.ip_address;
         }
       } catch (error) {
         if (error.name == "TimeoutError") {
-          output.innerText = `Couldn't get a response after 20 seconds - IP Could not be found.`;
+          output.innerText = `Error - Couldn't get a response after 20 seconds.`;
         } else {
-          output.innerText = `An error occured - IP Could not be found.`;
+          output.innerText = `An error occured. Check your internet connection.`;
         }
       }
     }

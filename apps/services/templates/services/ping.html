@@ -37,7 +37,6 @@ Ping our server and check for latency and connection stability.
         const endTime = performance.now();
         return Math.round(endTime - startTime);
       } catch (error) {
-        console.error('Ping failed:', error);
         return null;
       }
     }
@@ -45,7 +44,7 @@ Ping our server and check for latency and connection stability.
       output.innerText = "Fetching..."
       const time = await measureRTT("/api/ping/");
       if (output.innerText == null) {
-        output.innerText = `Ping failed, couldn't connect to the server.`
+        output.innerText = `An error occured. Check your internet connection.`
       } else {
         output.innerText = `Total round-trip ping time: ${time}ms`;
       }

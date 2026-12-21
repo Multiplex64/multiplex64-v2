@@ -41,7 +41,6 @@ Convert integers between number bases, using this tool. Supports bases between 2
     const buttonAction = document.getElementById('button-action')
     const output = document.getElementById("output")
     function convertBase(manual_action) {
-      console.log(manual_action)
       if (manual_action || checkAuto.checked) {
         try {
           output.value = parseInt(inputMain.value, baseIn.value).toString(baseOut.value)

@@ -34,16 +34,16 @@ HTTP Header Reader. Displays your client's HTTP headers as seen by our server.
           signal: AbortSignal.timeout(20000)
         });
         if (!response.ok) {
-          output.innerText = `HTTP error! Status: ${response.status}`;
+          output.innerText = `Error - Status: ${response.status}`;
         } else {
           const data = await response.json();
           output.innerText = JSON.stringify(data, null, 2);
         }
       } catch (error) {
         if (error.name == "TimeoutError") {
-          output.innerText = `Couldn't get a response after 20 seconds.`;
+          output.innerText = `Error - Couldn't get a response after 20 seconds.`;
         } else {
-          output.innerText = `An error occured - IP Could not be found.`;
+          output.innerText = `An error occured. Check your internet connection.`;
         }
       }
     }
