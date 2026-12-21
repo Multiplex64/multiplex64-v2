@@ -4,6 +4,9 @@ Runs in a limited scope on full page load,
 to avoid polluting global namespace
 */
 {
+  let pageRequestController = null;
+  let pageRequestId = 0;
+
   // Stuff that runs when the document fully loads
   const leftbarToggle = document.querySelectorAll("._leftbar-toggle");
   for (var i = 0; i < leftbarToggle.length; i++) {
@@ -18,7 +21,7 @@ to avoid polluting global namespace
   }
 
   // Get page content as json
-  async function getPageContent(url) {
+  async function getPageContent(url, signal) {
     fetchUrl = new URL(url, window.location.href);
     fetchUrl.searchParams.set("t", "ppr");
     const response = await fetch(fetchUrl, {
@@ -26,12 +29,17 @@ to avoid polluting global namespace
       headers: {
         "X-Partial-Request": "true",
       },
+      signal,
     });
+    if (!response.ok) {
+      throw new Error(`Page request failed with status ${response.status}`);
+    }
     const data = await response.json();
     return data;
   }
 
-  async function setPageContent(content) {
+  async function setPageContent(content, requestId = null) {
+    if (requestId !== null && requestId !== pageRequestId) return false;
     document.querySelector("main").innerHTML = content.content;
     title = content.title || "Multiplex64 Page";
     document.title = title;
@@ -45,13 +53,13 @@ to avoid polluting global namespace
     document
       .querySelector('meta[property="og:description"]')
       .setAttribute("content", description);
-    if (content.script);
-    {
+    if (content.script) {
       const scriptArea = document.querySelector("#_scripts");
       scriptArea.innerHTML = content.script;
       const scripts = Array.from(scriptArea.querySelectorAll("script"));
 
       for (const oldScriptEl of scripts) {
+        if (requestId !== null && requestId !== pageRequestId) return false;
         const newScriptEl = document.createElement("script");
 
         // Copy all attributes (src, type, integrity, crossorigin, etc.)
@@ -68,6 +76,7 @@ to avoid polluting global namespace
           });
           oldScriptEl.parentNode.replaceChild(newScriptEl, oldScriptEl);
           await loadPromise;
+          if (requestId !== null && requestId !== pageRequestId) return false;
         } else {
           // Inline script: only append text when there is no src
           newScriptEl.textContent = oldScriptEl.textContent;
@@ -76,6 +85,7 @@ to avoid polluting global namespace
       }
     }
     load();
+    return true;
   }
 
   // Navigate to a page without full reload
@@ -90,11 +100,20 @@ to avoid polluting global namespace
       */
       window.location.href = loc;
     } else {
+      const requestId = ++pageRequestId;
+      if (pageRequestController) {
+        pageRequestController.abort();
+      }
+      pageRequestController = new AbortController();
+
       // Try to load page
       try {
-        const data = await getPageContent(loc);
-        await setPageContent(data);
+        const data = await getPageContent(loc, pageRequestController.signal);
+        if (requestId !== pageRequestId) return;
+        const applied = await setPageContent(data, requestId);
+        if (!applied) return;
       } catch (error) {
+        if (requestId !== pageRequestId || error.name === "AbortError") return;
         msg = "Check your internet connection."
         if (!navigator.onLine) {
           msg = "Your browser is offline. Connect to the internet and try again."
@@ -107,7 +126,7 @@ to avoid polluting global namespace
 We couldn't connect you to our server. ${msg}
 </p>
 </div>`,
-        });
+        }, requestId);
       }
 
       if (
