@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /alt/
 
 Sitemap: https://multiplex64.pythonanywhere.com/sitemap.xml
