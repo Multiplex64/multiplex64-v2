@@ -19,12 +19,11 @@ Lorem Ipsum Generator - generate a selectable amount of placeholder text.
   <br><br>
   <button id="button-action">Go!</button>
   <label><input type="checkbox" id="check-auto" checked>Auto</label>
+  <label><input type="checkbox" id="check-start">Start with "Lorem Ipsum..."</label>
   <br><br>
-  Output
+  Output <button id="button-copy">Copy</button>
   <br>
   <textarea id="output" readonly></textarea>
-  <br>
-  <button id="button-copy">Copy</button>
   <br><br>
   This Lorem Ipsum generator uses the npm lorem-ipsum package to generate random placeholder text.
 </div>
@@ -37,6 +36,7 @@ Lorem Ipsum Generator - generate a selectable amount of placeholder text.
     const inputMain = document.getElementById("input-main")
     const selectMain = document.getElementById("select-main")
     const checkAuto = document.getElementById('check-auto')
+    const checkStart = document.getElementById('check-start')
     const buttonAction = document.getElementById('button-action')
     const buttonCopy = document.getElementById("button-copy")
     const output = document.getElementById("output")
@@ -44,29 +44,75 @@ Lorem Ipsum Generator - generate a selectable amount of placeholder text.
       sentencesPerParagraph: { max: 8, min: 4 },
       wordsPerSentence: { max: 16, min: 4 }
     });
+    const firstWord = "Lorem "
+    const firstSentence = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. "
+    const firstParagraph = ("Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. "
+      + "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. "
+      + "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. "
+      + "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\n")
     function generateText(manual_action) {
       if (manual_action || checkAuto.checked) {
         output.value = "Loading...";
         const num = Number(inputMain.value)
-        if (Number.isInteger(num) && num >= 1 && num <= 1000) {
-          const option = selectMain.value
-          switch (option) {
-            case "Words":
-              output.value = lorem.generateWords(num);
-              break;
-            case "Sentences":
-              output.value = lorem.generateSentences(num);
-              break;
-            case "Paragraphs":
-              output.value = lorem.generateParagraphs(num);
-              break;
-            default:
-              output.value = "An error occured.";
-              break;
+
+        const option = selectMain.value
+        if (checkStart.checked) {
+          if (num == 1) {
+            switch (option) {
+              case "Words":
+                output.value = firstWord
+                break;
+              case "Sentences":
+                output.value = firstSentence
+                break;
+              case "Paragraphs":
+                output.value = firstParagraph
+                break;
+              default:
+                output.value = "An error occured.";
+                break;
+            }
+          }
+          else if (Number.isInteger(num) && num >= 1 && num <= 1000) {
+            switch (option) {
+              case "Words":
+                output.value = firstWord + lorem.generateWords(num - 1);
+                break;
+              case "Sentences":
+                output.value = firstSentence + lorem.generateSentences(num - 1);
+                break;
+              case "Paragraphs":
+                output.value = firstParagraph + lorem.generateParagraphs(num - 1);
+                break;
+              default:
+                output.value = "An error occured.";
+                break;
+            }
+          } else {
+            output.value = "Generation amount out of range.";
           }
         } else {
-          output.value = "Generation amount out of range.";
+          if (Number.isInteger(num) && num >= 1 && num <= 1000) {
+            switch (option) {
+
+              case "Words":
+                output.value = lorem.generateWords(num);
+                break;
+              case "Sentences":
+                output.value = lorem.generateSentences(num);
+                break;
+              case "Paragraphs":
+                output.value = lorem.generateParagraphs(num);
+                break;
+              default:
+                output.value = "An error occured.";
+                break;
+            }
+          } else {
+            output.value = "Generation amount out of range.";
+          }
         }
+
       }
     }
     buttonCopy.addEventListener("click", async (event) => {
@@ -83,6 +129,7 @@ Lorem Ipsum Generator - generate a selectable amount of placeholder text.
     generateText(true);
     inputMain.addEventListener("input", () => generateText())
     selectMain.addEventListener("change", () => generateText())
+    checkStart.addEventListener("change", () => generateText())
     buttonAction.addEventListener("click", () => generateText(true))
   })();
 </script>
