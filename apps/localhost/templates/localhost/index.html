@@ -34,15 +34,24 @@ Localhost - Multiplex64 community blog.
       {% endfor %}
     </select>
   </div>
+  <br>
   {% for post in posts reversed %}
   <div style="padding:4px 0px;">
     <h2><a href="{% url 'localhost:post' post.pk %}">{{ post.title }}</a></h2>
+    Tags:
+    {% for tag in post.tags.all %}
+    <span class="tag">{{ tag.name }}{% if not forloop.last %}, {% endif %}</span>
+    {% empty %}
+    <span class="no-tags">None</span>
+    {% endfor %}
+    <br>
     <span>Created {{ post.created_date|date:"Y-m-d" }}</span>
     {% if post.created_date|date:"Y-m-d H:i" != post.updated_date|date:"Y-m-d H:i" %}
     <span>- Updated {{ post.updated_date|date:"Y-m-d" }}</span>
     {% endif %}
     <p>{{ post.description }}</p>
   </div>
+  <hr style="width:256px; margin:0;">
   {% empty %}
   <div>
     No posts are here... yet.

@@ -12,6 +12,7 @@ body {
 }
 
 #_topbar_localhost {
+  font-size: 1.5rem;
   font-family: "logo-font", "Courier New", Courier, monospace;
   margin: auto;
   a {
