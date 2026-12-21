@@ -43,14 +43,6 @@ rm -rf ~/.*
 rm -rf /tmp/*
 ```
 
-## Set WSGI
-
-Go to PythonAnywhere app page and set:
-
-WSGI configuration file:
-
-`~/Multiplex64/config/wsgi.py` (Should expand to `/home/<user>/Multiplex64/config/wsgi.py`)
-
 ## Deploy
 
 Open new console to regenerate files

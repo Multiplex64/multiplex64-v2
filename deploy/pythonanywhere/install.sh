@@ -35,7 +35,11 @@ cd ~/Multiplex64
 read -p "\e[1mVerify .env file.\e[0m Then, press ENTER."
 echo ""
 
+# Set wsgi
+echo "Setting WSGI"
+cp ~/Multiplex64/config/wsgi.py "/var/www/${USER}_pythonanywhere_com_wsgi.py"
+
 # Restart server
 echo "Starting Server"
-touch "~/Multiplex64/config/wsgi.py"
+touch "/var/www/${USER}_pythonanywhere_com_wsgi.py"
 rm -- "$SCRIPT_PATH"
