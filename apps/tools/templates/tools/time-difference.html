@@ -39,19 +39,23 @@ Time difference calculator. Find the difference between two dates and times in d
         startDate = new Date(inputBefore.value)
         endDate = new Date(inputAfter.value)
         dateMS = endDate - startDate
-        dateSec = dateMS / 1000
-        dateMin = dateSec / 60
-        dateHour = dateMin / 60
-        dateDay = dateHour / 24
-        dateWeek = dateDay / 7
-        output.innerHTML = (
-          // dateMS + " Milliseconds <br>" +
-          dateSec + " Seconds <br>" +
-          dateMin + " Minutes <br>" +
-          dateHour + " Hours <br>" +
-          dateDay + " Days <br>" +
-          dateWeek + " Weeks"
-        )
+        if (typeof dateMS === 'number' && Number.isFinite(dateMS)) {
+          dateSec = dateMS / 1000
+          dateMin = dateSec / 60
+          dateHour = dateMin / 60
+          dateDay = dateHour / 24
+          dateWeek = dateDay / 7
+          output.innerHTML = (
+            // dateMS + " Milliseconds <br>" +
+            dateSec + " Seconds <br>" +
+            dateMin + " Minutes <br>" +
+            dateHour + " Hours <br>" +
+            dateDay + " Days <br>" +
+            dateWeek + " Weeks"
+          )
+        } else {
+          output.innerHTML = "Invalid dates."
+        }
       }
     }
     var now = new Date();
