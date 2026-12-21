@@ -4,7 +4,6 @@ set -e
 echo "Installing System Upgrade. \e[1mVerify in app configuration:\e[0m"
 echo "Source code (optional)"
 echo "Working directory"
-echo "WSGI configuration file"
 echo "Virtualenv"
 echo "Static files"
 echo
