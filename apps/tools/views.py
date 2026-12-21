@@ -1,5 +1,5 @@
 from django.http import Http404
-from django.template import TemplateDoesNotExist
+from django.template import TemplateDoesNotExist, loader
 from django.template.response import TemplateResponse
 
 
@@ -14,6 +14,7 @@ def tool(request, template_name):
     full_path = f"tools/{template_name}.html"
 
     try:
-        return TemplateResponse(request, full_path)
+        loader.get_template(full_path)
     except TemplateDoesNotExist:
         raise Http404("Template does not exist")
+    return TemplateResponse(request, full_path)
