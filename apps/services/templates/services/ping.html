@@ -43,7 +43,7 @@ Ping our server and check for latency and connection stability.
     async function pingServer() {
       output.innerText = "Fetching..."
       const time = await measureRTT("/api/ping/");
-      if (output.innerText == null) {
+      if (time == null) {
         output.innerText = `An error occured. Check your internet connection.`
       } else {
         output.innerText = `Total round-trip ping time: ${time}ms`;
