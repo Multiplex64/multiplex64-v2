@@ -34,7 +34,7 @@ Localhost - Multiplex64 community blog.
       {% endfor %}
     </select>
   </div>
-  {% for post in posts %}
+  {% for post in posts reversed %}
   <div style="padding:4px 0px;">
     <h2><a href="{% url 'localhost:post' post.pk %}">{{ post.title }}</a></h2>
     <span>Created {{ post.created_date|date:"Y-m-d" }}</span>
