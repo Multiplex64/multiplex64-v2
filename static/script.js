@@ -93,13 +93,13 @@ to avoid polluting global namespace
       // Try to load page
       try {
         const data = await getPageContent(loc);
-        setPageContent(data);
+        await setPageContent(data);
       } catch (error) {
         msg = "Check your internet connection."
         if (!navigator.onLine) {
           msg = "Your browser is offline. Connect to the internet and try again."
         }
-        setPageContent({
+        await setPageContent({
           content: `
 <div class="_standard">
 <h1>Uh Oh!</h1>
