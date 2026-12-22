@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import environ
+from django.core.exceptions import ImproperlyConfigured
 
 # Initialize env variables
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -28,12 +29,13 @@ else:
     ALLOWED_HOSTS = env.list("ALLOWED_HOSTS")
     SECRET_KEY = env.str("SECRET_KEY")
     SECRET_DIR = env.str("SECRET_DIR")
+DB_ENGINE = env.str("DB_ENGINE", default="django.db.backends.sqlite3")
 
 # Various Constants
 SITE_ID = 1
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
-DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Internationalization
 LANGUAGE_CODE = "en-us"
@@ -140,27 +142,44 @@ MAILERS = {
 }
 
 # Databases
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "_data" / "db.sqlite3",
-        "TIMEOUT": 20,  # Prevent immediate timeouts when locked
-        "OPTIONS": {
-            "init_command": (
-                "PRAGMA journal_mode=WAL;"  # Enable concurrent reads during writes
-                "PRAGMA synchronous=NORMAL;"  # Faster writes, completely safe with WAL
-                "PRAGMA busy_timeout=5000;"  # Sleep and retry for up to 5s if locked
-                "PRAGMA foreign_keys=ON;"  # Enforce foreign key constraints
-                "PRAGMA temp_store=MEMORY;"  # Keep temporary tables and indices in RAM
-                "PRAGMA mmap_size=134217728;"  # Memory-map up to 128 MB of the DB file to cut syscall overhead
-                "PRAGMA journal_size_limit=67108864;"  # Cap the WAL file growth at 64 MB
-                "PRAGMA cache_size=-20000;"  # Allocate ~20 MB page cache per connection
-            ),
-            "transaction_mode": "IMMEDIATE",  # Prevents deadlocks by locking early
-        },
+if DB_ENGINE == "django.db.backends.sqlite3":
+    DATABASES = {
+        "default": {
+            "ENGINE": DB_ENGINE,
+            "NAME": BASE_DIR / "_data" / "db.sqlite3",
+            "TIMEOUT": 20,  # Prevent immediate timeouts when locked
+            "OPTIONS": {
+                "init_command": (
+                    "PRAGMA journal_mode=WAL;"  # Enable concurrent reads during writes
+                    "PRAGMA synchronous=NORMAL;"  # Faster writes, completely safe with WAL
+                    "PRAGMA busy_timeout=5000;"  # Sleep and retry for up to 5s if locked
+                    "PRAGMA foreign_keys=ON;"  # Enforce foreign key constraints
+                    "PRAGMA temp_store=MEMORY;"  # Keep temporary tables and indices in RAM
+                    "PRAGMA mmap_size=134217728;"  # Memory-map up to 128 MB of the DB file to cut syscall overhead
+                    "PRAGMA journal_size_limit=67108864;"  # Cap the WAL file growth at 64 MB
+                    "PRAGMA cache_size=-20000;"  # Allocate ~20 MB page cache per connection
+                ),
+                "transaction_mode": "IMMEDIATE",  # Prevents deadlocks by locking early
+            },
+        }
     }
-}
-
+elif DB_ENGINE == "django.db.backends.mysql":
+    DATABASES = {
+        "default": {
+            "ENGINE": DB_ENGINE,
+            "NAME": env.str("DB_NAME"),
+            "USER": env.str("DB_USER"),
+            "PASSWORD": env.str("DB_PASSWORD"),
+            "HOST": env.str("DB_HOST"),
+            "PORT": env.int("DB_PORT", default=3306),
+            "CONN_MAX_AGE": 240,
+            "OPTIONS": {
+                "init_command": "SET sql_mode='STRICT_TRANS_TABLES'",
+            },
+        }
+    }
+else:
+    raise ImproperlyConfigured("Invalid Database Engine.")
 
 # Logging
 LOGGING = {
