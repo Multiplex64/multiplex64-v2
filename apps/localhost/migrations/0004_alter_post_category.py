@@ -4,15 +4,24 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('localhost', '0003_alter_post_category'),
+        ("localhost", "0003_alter_post_category"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='post',
-            name='category',
-            field=models.IntegerField(choices=[(64, 'Multiplex64'), (255, 'Hardware'), (256, 'Software'), (314, 'Multiplex64Dev'), (404, 'Web'), (3600, 'Local Community')], default=64),
+            model_name="post",
+            name="category",
+            field=models.IntegerField(
+                choices=[
+                    (64, "Multiplex64"),
+                    (255, "Hardware"),
+                    (256, "Software"),
+                    (314, "Multiplex64Dev"),
+                    (404, "Web"),
+                    (3600, "Local Community"),
+                ],
+                default=64,
+            ),
         ),
     ]

@@ -4,15 +4,30 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('localhost', '0002_rename_creation_date_post_created_date'),
+        ("localhost", "0002_rename_creation_date_post_created_date"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='post',
-            name='category',
-            field=models.IntegerField(choices=[(0, 'None'), (31, 'California'), (64, 'Multiplex64'), (255, 'Embedded Systems'), (256, 'Software'), (303, 'Electrical Engineering'), (314, 'Mathematics'), (404, 'Internet'), (1618, 'Art'), (1776, 'United States'), (3600, 'Emerald High School'), (4096, 'Cybersecurity')], default=0),
+            model_name="post",
+            name="category",
+            field=models.IntegerField(
+                choices=[
+                    (0, "None"),
+                    (31, "California"),
+                    (64, "Multiplex64"),
+                    (255, "Embedded Systems"),
+                    (256, "Software"),
+                    (303, "Electrical Engineering"),
+                    (314, "Mathematics"),
+                    (404, "Internet"),
+                    (1618, "Art"),
+                    (1776, "United States"),
+                    (3600, "Emerald High School"),
+                    (4096, "Cybersecurity"),
+                ],
+                default=0,
+            ),
         ),
     ]

@@ -114,19 +114,23 @@ to avoid polluting global namespace
         if (!applied) return;
       } catch (error) {
         if (requestId !== pageRequestId || error.name === "AbortError") return;
-        msg = "Check your internet connection."
+        msg = "Check your internet connection.";
         if (!navigator.onLine) {
-          msg = "Your browser is offline. Connect to the internet and try again."
+          msg =
+            "Your browser is offline. Connect to the internet and try again.";
         }
-        await setPageContent({
-          content: `
+        await setPageContent(
+          {
+            content: `
 <div class="_standard">
 <h1>Uh Oh!</h1>
 <p>
 We couldn't connect you to our server. ${msg}
 </p>
 </div>`,
-        }, requestId);
+          },
+          requestId,
+        );
       }
 
       if (

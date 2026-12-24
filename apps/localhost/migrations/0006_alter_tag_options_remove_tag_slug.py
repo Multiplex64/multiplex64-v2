@@ -4,18 +4,17 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('localhost', '0005_tag_post_tags'),
+        ("localhost", "0005_tag_post_tags"),
     ]
 
     operations = [
         migrations.AlterModelOptions(
-            name='tag',
+            name="tag",
             options={},
         ),
         migrations.RemoveField(
-            model_name='tag',
-            name='slug',
+            model_name="tag",
+            name="slug",
         ),
     ]
