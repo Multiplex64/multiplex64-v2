@@ -3,6 +3,10 @@
 set -e
 echo "Updating Website"
 
+# Enter venv
+echo "Entering venv"
+workon .venv
+
 # Pull from prod branch
 echo "Pulling Changes"
 git fetch --depth 1
