@@ -1,0 +1,61 @@
+{% extends base_template|default:"localhost/base.html" %}
+{% load static %}
+{% block title %}Localhost{% endblock %}
+{% block description %}
+Localhost - Multiplex64 community blog.
+{% endblock %}
+{% block content %}
+<div class="_standard">
+  <h1>
+    <span class="_logo_localhost" href="{% url 'localhost:index' %}">
+      localhost</span>{% if category is not None %}:<span class="_logo_localhost"
+      href="/localhost:{{category}}/">{{category}}</span>{% endif %}
+  </h1>
+  <p>
+    {% if category is None %}
+    <span class="_logo_localhost">localhost</span> is a sort of blog for the community around Multiplex64.
+    <br>
+    Development news, school stuff, and more will be put on here.
+    {% else %}
+    <span>{{ category.description }}</span>
+    {% endif %}
+  </p>
+  <div>
+    <select id="select-filter">
+      {% if category is None %}
+      <option value="/localhost/" selected>Filter by category</option>
+      {% else %}
+      <option value="/localhost/">All Categories</option>
+      {% endif %}
+      {% for value, label in categories %}
+      <option value="/localhost:{{value}}/" {% if value == category %} selected {% endif %}>localhost:{{value}} -
+        {{label}}
+      </option>
+      {% endfor %}
+    </select>
+  </div>
+  <br>
+  {% for post in posts reversed %}
+  <div style="padding:4px 0px;">
+    <h2><a href="{% url 'localhost:post' post.pk %}">{{ post.title }}</a></h2>
+    Tags:
+    {% for tag in post.tags.all %}
+    <span class="tag">{{ tag.name }}{% if not forloop.last %}, {% endif %}</span>
+    {% empty %}
+    <span class="no-tags">None</span>
+    {% endfor %}
+    <br>
+    <span>Created {{ post.created_date|date:"Y-m-d" }}</span>
+    {% if post.created_date|date:"Y-m-d H:i" != post.updated_date|date:"Y-m-d H:i" %}
+    <span>- Updated {{ post.updated_date|date:"Y-m-d" }}</span>
+    {% endif %}
+    <p>{{ post.description }}</p>
+  </div>
+  <hr style="width:256px; margin:0;">
+  {% empty %}
+  <div>
+    No posts are here... yet.
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

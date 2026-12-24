@@ -1,0 +1,62 @@
+{% extends base_template|default:"base.html" %}
+{% load static %}
+{% block title %}HTTP Header Reader - Multiplex64{% endblock %}
+{% block description %}
+HTTP Header Reader. Displays your client's HTTP headers as seen by our server.
+{% endblock %}
+{% block content %}
+<div class="_standard">
+  <a href="{% url 'services:index' %}">Services</a> / <h1 style="display: inline-block;" class="h2">HTTP Header Reader</h1>
+  <br><br>
+  Displays your HTTP headers as seen by our servers.
+  <br><br>
+  <button id="button-action">Go!</button>
+  <br><br>
+  Recieved headers:
+  <br>
+  <pre id="output"></pre>
+  <br><br>
+  All of these headers are sent by your browser automatically when you visit a website.
+  <br>
+  Sensitive headers (like cookies) have been redacted for security reasons.
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+  (function () {
+    const buttonAction = document.getElementById('button-action')
+    const output = document.getElementById("output")
+    async function getHeaders() {
+      output.innerText = "Fetching..."
+      try {
+        const response = await fetch('/api/headers/', {
+          signal: AbortSignal.timeout(20000)
+        });
+        if (!response.ok) {
+          output.innerText = `Error - Status: ${response.status}`;
+        } else {
+          const data = await response.json();
+          output.innerText = JSON.stringify(data, null, 2);
+        }
+      } catch (error) {
+        if (error.name == "TimeoutError") {
+          output.innerText = `Error - Couldn't get a response after 20 seconds.`;
+        } else {
+          output.innerText = `An error occured. Check your internet connection.`;
+        }
+      }
+    }
+
+    getHeaders();
+
+    buttonAction.addEventListener("click", () => {
+      buttonAction.disabled = true;
+      getHeaders();
+      setTimeout(() => {
+        buttonAction.disabled = false;
+      }, 3000);
+    })
+  })();
+</script>
+{% endblock %}

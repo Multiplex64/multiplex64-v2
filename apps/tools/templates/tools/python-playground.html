@@ -1,0 +1,177 @@
+{% extends base_template|default:"base.html" %}
+{% load static %}
+{% block title %}Python Playground - Multiplex64{% endblock %}
+{% block description %}
+Test Python code with this Python playground. Uses a Pyodide interpreter to run Python code.
+{% endblock %}
+{% block content %}
+<div class="_maxheight" style="display:grid;grid-template-rows:64px auto;margin:0;padding:0;">
+  <div class="_standard">
+    <a href="{% url 'tools:index' %}">Tools</a> / <h1 style="display: inline-block;" class="h2">Python Playground</h1>
+  </div>
+  <div style="display:flex;width:100%;">
+    <div style="display:grid;grid-template-rows:24px 1fr;width:512px;" id="left">
+      <div>
+        Python Input -
+        <button id="button-action">Go!</button>
+      </div>
+      <textarea id="input-code"
+        style="height:100%;resize:none;font-family: 'Courier New', Courier, monospace;field-sizing:fixed;">print("Hello, world!")</textarea>
+    </div>
+    <div style="background-color: black;width: 4px;border:4px solid white;height: calc(100% - 8px);cursor: col-resize;"
+      id="center"></div>
+    <div style="display:grid;grid-template-rows:24px 1fr 32px;flex: 1;" id="right">
+      <div>
+        Output
+      </div>
+      <pre id='output-pre' style="height:100%;resize:none;margin:0;" class="_border"></pre>
+      <input id="input-python" placeholder="Input text here">
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block script %}
+<script src="https://cdn.jsdelivr.net/pyodide/v314.0.7/full/pyodide.js"
+  integrity="sha384-hYKrcQ7FiKU7f1c92md9N2eh7BoBVX4CPkNDfQyyVclsjZevvDOBUkajGcYk1EF8"
+  crossorigin="anonymous"></script>
+<script>
+  (function () {
+    const buttonAction = document.getElementById('button-action');
+    const inputMain = document.getElementById('input-code');
+    const inputPython = document.getElementById('input-python');
+    const output = document.getElementById("output-pre");
+
+    let pyodideReadyPromise = null;
+    let runQueue = Promise.resolve();
+
+    function loadPyodideEnvironment() {
+      if (!pyodideReadyPromise) {
+        pyodideReadyPromise = (async () => {
+          output.textContent = "Loading Python Interpreter (Pyodide)...";
+          try {
+            const pyodide = await loadPyodide();
+            output.textContent = "Ready! Press [Go!] to run your script.";
+            return pyodide;
+          } catch (err) {
+            pyodideReadyPromise = null; // allow retry on next click
+            output.textContent = "Failed to load Pyodide: " + err;
+            throw err;
+          }
+        })();
+      }
+      return pyodideReadyPromise;
+    }
+
+    pyodideReadyPromise = loadPyodideEnvironment().catch(() => null);
+
+    function waitForInput(promptText = "") {
+      if (promptText) {
+        output.textContent += promptText;
+      }
+      inputPython.focus();
+      return new Promise((resolve) => {
+        function onKeyDown(e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            const value = inputPython.value;
+            inputPython.value = "";
+            output.textContent += value + "\n";
+            inputPython.removeEventListener("keydown", onKeyDown);
+            resolve(value);
+          }
+        }
+        inputPython.addEventListener("keydown", onKeyDown);
+      });
+    }
+
+    async function executeCode() {
+      const pyodide = await loadPyodideEnvironment();
+      const code = inputMain.value;
+      const decoder = new TextDecoder();
+      let lastOutput = "";
+
+      pyodide.setStdout({
+        raw: (charCode) => {
+          const char = decoder.decode(new Uint8Array([charCode]), { stream: true });
+          output.textContent += char;
+          lastOutput += char;
+        },
+        isatty: true
+      });
+
+      pyodide.setStdin({
+        stdin: () => {
+          const promptText = lastOutput;
+          lastOutput = "";
+          return window.prompt(promptText);
+        }
+      });
+
+      output.textContent = "";
+      try {
+        // Expose the async JS helper to Python
+        pyodide.globals.set("_js_wait_for_input", waitForInput);
+
+        // Override Python's input() with an async version
+        await pyodide.runPythonAsync(`
+import builtins
+async def _async_input(prompt=""):
+    return await _js_wait_for_input(str(prompt))
+builtins.input = _async_input
+`);
+
+        // Add "await" before bare input(...) calls so users don't have to type it
+        const transformedCode = code.replace(/(?<!await\s)(?<!\.)\binput\s*\(/g, "await input(");
+
+        output.textContent = "";
+        try {
+          await pyodide.runPythonAsync(transformedCode);
+        } catch (err) {
+          output.textContent += err;
+        }
+      } catch (err) {
+        output.textContent += err;
+      }
+    }
+
+    function runPythonCode() {
+      buttonAction.disabled = true;
+      runQueue = runQueue
+        .catch(() => { }) // keep queue alive even if a previous run threw
+        .then(() => executeCode())
+        .catch(() => { }) // prevent unhandled rejection if Pyodide failed to load
+        .finally(() => {
+          buttonAction.disabled = false;
+        });
+      return runQueue;
+    }
+
+    buttonAction.addEventListener("click", () => runPythonCode());
+
+    const bar = document.getElementById("center");
+    const left = document.getElementById("left");
+    bar.dataset.mousedown = false;
+
+    bar.addEventListener('mousedown', () => {
+      bar.dataset.mousedown = true;
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (bar.dataset.mousedown == 'false') return;
+      document.getElementById('_main').style.userSelect = 'none';
+      document.getElementById('_main').style.webkitUserSelect = 'none';
+      document.getElementById("output-pre").style.pointerEvents = "none";
+      left.style.width = Math.max((e.clientX - left.getBoundingClientRect().left), 64) + "px";
+    });
+
+    document.addEventListener('mouseup', () => {
+      if (bar.dataset.mousedown == 'true') {
+        document.getElementById('_main').style.userSelect = 'auto';
+        document.getElementById('_main').style.webkitUserSelect = 'auto';
+        bar.dataset.mousedown = false;
+        document.getElementById("output-pre").style.pointerEvents = "auto";
+      }
+    });
+  })();
+</script>
+{% endblock %}

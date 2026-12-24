@@ -1,0 +1,6 @@
+{% extends "superbase.html" %}
+{# This nested template system is used for reusing block elements #}
+{% block opengraph %}
+<meta property="og:title" content="{% block title %}{% endblock %}" />
+<meta property="og:description" content="{% block description %}{% endblock %}" />
+{% endblock %}

@@ -1,0 +1,138 @@
+{% extends base_template|default:"base.html" %}
+{% load static %}
+{% block title %}Lorem Ipsum Generator - Multiplex64{% endblock %}
+{% block description %}
+Lorem Ipsum Generator - generate a selectable amount of placeholder text.
+{% endblock %}
+{% block content %}
+<div class="_standard">
+  <a href="{% url 'tools:index' %}">Tools</a> / <h1 style="display: inline-block;" class="h2">Lorem Ipsum Generator</h1>
+  <br><br>
+  Number of Paragraphs
+  <br>
+  <input type="number" id="input-main" value="30" min="1" max="1000">
+  <select id="select-main">
+    <option>Words</option>
+    <option>Sentences</option>
+    <option>Paragraphs</option>
+  </select>
+  <br><br>
+  <button id="button-action">Go!</button>
+  <label><input type="checkbox" id="check-auto" checked>Auto</label>
+  <label><input type="checkbox" id="check-start">Start with "Lorem Ipsum..."</label>
+  <br><br>
+  Output <button id="button-copy">Copy</button>
+  <br>
+  <textarea id="output" readonly></textarea>
+  <br><br>
+  This Lorem Ipsum generator uses the npm lorem-ipsum package to generate random placeholder text.
+</div>
+{% endblock %}
+
+{% block script %}
+<script src="https://unpkg.com/lorem-ipsum@3/dist/index.browser.min.js"
+  integrity="sha384-OuVx6hUmwGermpZ9v3GMzCD4OrEbdhjvJRJEl0riJa3SWJ9maVSab2qG3kDcof46"
+  crossorigin="anonymous"></script>
+<script>
+  (function () {
+    const inputMain = document.getElementById("input-main")
+    const selectMain = document.getElementById("select-main")
+    const checkAuto = document.getElementById('check-auto')
+    const checkStart = document.getElementById('check-start')
+    const buttonAction = document.getElementById('button-action')
+    const buttonCopy = document.getElementById("button-copy")
+    const output = document.getElementById("output")
+    const lorem = new LoremIpsum.LoremIpsum({
+      sentencesPerParagraph: { max: 8, min: 4 },
+      wordsPerSentence: { max: 16, min: 4 }
+    });
+    const firstWord = "Lorem "
+    const firstSentence = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. "
+    const firstParagraph = ("Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. "
+      + "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. "
+      + "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. "
+      + "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\n")
+    function generateText(manual_action) {
+      if (manual_action || checkAuto.checked) {
+        output.value = "Loading...";
+        const num = Number(inputMain.value)
+
+        const option = selectMain.value
+        if (checkStart.checked) {
+          if (num == 1) {
+            switch (option) {
+              case "Words":
+                output.value = firstWord
+                break;
+              case "Sentences":
+                output.value = firstSentence
+                break;
+              case "Paragraphs":
+                output.value = firstParagraph
+                break;
+              default:
+                output.value = "An error occured.";
+                break;
+            }
+          }
+          else if (Number.isInteger(num) && num >= 1 && num <= 1000) {
+            switch (option) {
+              case "Words":
+                output.value = firstWord + lorem.generateWords(num - 1);
+                break;
+              case "Sentences":
+                output.value = firstSentence + lorem.generateSentences(num - 1);
+                break;
+              case "Paragraphs":
+                output.value = firstParagraph + lorem.generateParagraphs(num - 1);
+                break;
+              default:
+                output.value = "An error occured.";
+                break;
+            }
+          } else {
+            output.value = "Generation amount out of range.";
+          }
+        } else {
+          if (Number.isInteger(num) && num >= 1 && num <= 1000) {
+            switch (option) {
+
+              case "Words":
+                output.value = lorem.generateWords(num);
+                break;
+              case "Sentences":
+                output.value = lorem.generateSentences(num);
+                break;
+              case "Paragraphs":
+                output.value = lorem.generateParagraphs(num);
+                break;
+              default:
+                output.value = "An error occured.";
+                break;
+            }
+          } else {
+            output.value = "Generation amount out of range.";
+          }
+        }
+
+      }
+    }
+    buttonCopy.addEventListener("click", async (event) => {
+      try {
+        await navigator.clipboard.writeText(output.value);
+        buttonCopy.innerHTML = "Copied!"
+      } catch (err) {
+        buttonCopy.innerHTML = "Error: Failed to Copy to Clipboard"
+      }
+      setTimeout(() => {
+        buttonCopy.innerHTML = "Copy"
+      }, 2000);
+    })
+    generateText(true);
+    inputMain.addEventListener("input", () => generateText())
+    selectMain.addEventListener("change", () => generateText())
+    checkStart.addEventListener("change", () => generateText())
+    buttonAction.addEventListener("click", () => generateText(true))
+  })();
+</script>
+{% endblock %}
