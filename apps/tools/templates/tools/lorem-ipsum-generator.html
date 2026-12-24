@@ -6,7 +6,8 @@ Lorem Ipsum Generator - generate a selectable amount of placeholder text.
 {% endblock %}
 {% block content %}
 <div class="_standard">
-  <a href="{% url 'tools:index' %}">Tools</a> / <h1 style="display: inline-block;" class="h2">Lorem Ipsum Generator</h1>
+  <a href="{% url 'tools:index' %}">Tools</a> /
+  <h1 style="display: inline-block;" class="h2">Lorem Ipsum Generator</h1>
   <br><br>
   Number of Paragraphs
   <br>
@@ -31,8 +32,7 @@ Lorem Ipsum Generator - generate a selectable amount of placeholder text.
 
 {% block script %}
 <script src="https://unpkg.com/lorem-ipsum@3/dist/index.browser.min.js"
-  integrity="sha384-OuVx6hUmwGermpZ9v3GMzCD4OrEbdhjvJRJEl0riJa3SWJ9maVSab2qG3kDcof46"
-  crossorigin="anonymous"></script>
+  integrity="sha384-OuVx6hUmwGermpZ9v3GMzCD4OrEbdhjvJRJEl0riJa3SWJ9maVSab2qG3kDcof46" crossorigin="anonymous"></script>
 <script>
   (function () {
     const inputMain = document.getElementById("input-main")
