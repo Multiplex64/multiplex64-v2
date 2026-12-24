@@ -107,7 +107,7 @@ if config.settings.WHITENOISE_DISABLE:
     # Add static file serving at root in development server, disable in prod
     urlpatterns.append(
         re_path(
-            r"^(?P<path>[\w\-\/\.]+)$",
+            r"^(?P<path>(?:\.well-known/[\w\-\/\.]+|[\w\-\.]+))$",
             serve,
             {"document_root": BASE_DIR / "static_root"},
         )
