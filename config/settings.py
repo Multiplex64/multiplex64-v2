@@ -33,6 +33,7 @@ DB_ENGINE = env.str("DB_ENGINE", default="django.db.backends.sqlite3")
 
 # Various Constants
 SITE_ID = 1
+APPEND_SLASH = True
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
